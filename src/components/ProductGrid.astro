@@ -1,0 +1,15 @@
+---
+import ProductCard from "./ProductCard.astro";
+import type { Product } from "../data/catalog";
+
+interface Props {
+  products: Product[];
+  showQuick?: boolean;
+}
+
+const { products, showQuick = true } = Astro.props;
+---
+
+<div class="product-grid">
+  {products.map((product) => <ProductCard product={product} showQuick={showQuick} />)}
+</div>

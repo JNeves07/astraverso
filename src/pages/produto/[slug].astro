@@ -1,0 +1,272 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import ProductGrid from "../../components/ProductGrid.astro";
+import {
+  books,
+  formatBRL,
+  kindLabels,
+  products,
+  seriesById,
+  type Product,
+} from "../../data/catalog";
+import { site } from "../../data/site";
+import { absolute, url } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const s = seriesById(product.seriesId);
+const isCart = product.purchase === "cart";
+const price = product.salePriceCents ?? product.priceCents;
+const siblings = product.seriesId
+  ? books.filter((b) => b.seriesId === product.seriesId && b.id !== product.id).slice(0, 4)
+  : books.filter((b) => b.id !== product.id).slice(0, 4);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": product.kind === "book" ? "Book" : "Product",
+  name: product.name,
+  description: product.shortDescription,
+  image: absolute(product.cover),
+  url: absolute(`/produto/${product.slug}/`),
+  ...(product.kind === "book"
+    ? {
+        author: { "@type": "Person", name: "Alycia Carvalho" },
+        numberOfPages: product.pages,
+        datePublished: product.publishedAt,
+        publisher: product.publisher ? { "@type": "Organization", name: product.publisher } : undefined,
+        bookFormat: product.format === "Físico" ? "https://schema.org/Paperback" : "https://schema.org/EBook",
+        inLanguage: "pt-BR",
+      }
+    : {}),
+  ...(product.rating
+    ? {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: product.rating.value,
+          ratingCount: product.rating.count,
+          bestRating: 5,
+        },
+      }
+    : {}),
+  offers: {
+    "@type": "Offer",
+    price: (price / 100).toFixed(2),
+    priceCurrency: "BRL",
+    availability: product.availability === "PRE_ORDER" ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+    url: isCart ? absolute(`/produto/${product.slug}/`) : product.amazonUrl,
+  },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: absolute("/") },
+    { "@type": "ListItem", position: 2, name: "Livros", item: absolute("/livros/") },
+    { "@type": "ListItem", position: 3, name: product.name, item: absolute(`/produto/${product.slug}/`) },
+  ],
+};
+---
+
+<Base
+  title={product.name}
+  description={`${product.shortDescription} ${product.kind === "book" ? `Livro de Alycia Carvalho com ${product.pages} páginas.` : "Lembrança oficial do Astraverso em pré-venda."}`}
+  image={product.cover}
+  type="book"
+  jsonLd={[jsonLd, breadcrumbLd]}
+>
+  <section class="page-hero" style="padding-bottom:0;border-bottom:0">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span>
+        <a href={url(isCart && product.kind !== "book" ? "/lembrancas/" : "/livros/")}>
+          {isCart && product.kind !== "book" ? "Lembranças" : "Livros"}
+        </a>
+        <span>/</span> <span aria-current="page">{product.name}</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(24px,3vw,40px)">
+    <div class="container product-layout">
+      <div class={`product-gallery ${product.kind === "book" ? "product-gallery--book" : ""}`}>
+        <div class="product-gallery__frame">
+          <img src={url(product.cover)} alt={product.coverAlt} width="800" height="1000" fetchpriority="high" />
+        </div>
+        <div class="product-gallery__caption">
+          <span>{product.kind === "book" ? "Capa oficial" : "Ilustração conceitual"}</span>
+          <span>{product.format}</span>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-info__series">
+          {s ? <a href={url(`/livros/?serie=${s.id}`)} style="color:inherit">{s.name}</a> : <span>Fora das séries</span>}
+          {product.seriesOrder !== null && product.seriesOrder !== undefined && (
+            <>
+              <span aria-hidden="true">/</span>
+              <span>
+                {product.seriesOrder === 2.5 || product.seriesOrder === 4.5
+                  ? "Spin-off"
+                  : `Livro ${product.seriesOrder}`}
+              </span>
+            </>
+          )}
+          {product.availability === "PRE_ORDER" && <span class="pill pill--gold">Pré-venda</span>}
+        </div>
+
+        <h1>{product.name}</h1>
+
+        {product.rating && (
+          <div class="product-info__rating">
+            <b>★ {product.rating.value.toFixed(1)}</b>
+            <span>{product.rating.count} avaliações na Amazon</span>
+            <span aria-hidden="true">·</span>
+            <span>{kindLabels[product.kind]}</span>
+          </div>
+        )}
+
+        <p class="product-info__lead">{product.shortDescription}</p>
+
+        <div class={`buy-box ${!isCart ? "buy-box--external" : ""}`}>
+          <div class="buy-box__price">
+            <strong>{formatBRL(price)}</strong>
+            {product.salePriceCents && <s>{formatBRL(product.priceCents)}</s>}
+            <span class="pill">{product.format}</span>
+          </div>
+          <p class="buy-box__hint">
+            {isCart
+              ? product.availability === "PRE_ORDER"
+                ? "Reserva de pré-venda · pagamento somente após confirmação"
+                : "Pedido direto pelo site · frete confirmado no atendimento"
+              : "Venda digital pela Amazon · leitura no aplicativo Kindle"}
+          </p>
+
+          {isCart ? (
+            <>
+              <div class="buy-box__row">
+                <div class="qty">
+                  <button type="button" data-qty-step="-1" aria-label="Diminuir quantidade">−</button>
+                  <input type="text" inputmode="numeric" value="1" data-buy-qty aria-label="Quantidade" />
+                  <button type="button" data-qty-step="1" aria-label="Aumentar quantidade">+</button>
+                </div>
+                <button class="btn" type="button" data-add data-id={product.id}>
+                  <Icon name="bag" size={17} />
+                  Adicionar à sacola
+                </button>
+              </div>
+              <div class="buy-box__secondary">
+                <a class="btn btn--ghost" href={url("/sacola/")}>Ver a sacola</a>
+                {product.amazonUrl && (
+                  <a class="btn btn--ghost" href={product.amazonUrl} target="_blank" rel="noopener">
+                    Kindle na Amazon
+                    <Icon name="arrow-up-right" size={15} />
+                  </a>
+                )}
+              </div>
+              <p class="buy-box__note">
+                <Icon name="shield" size={15} />
+                <span>
+                  {product.availability === "PRE_ORDER"
+                    ? site.preorderNote
+                    : "O site não processa pagamentos. A autora confirma disponibilidade, frete e forma de pagamento antes da cobrança."}
+                </span>
+              </p>
+            </>
+          ) : (
+            <>
+              <a class="btn btn--lg" href={product.amazonUrl} target="_blank" rel="noopener">
+                Comprar na Amazon
+                <Icon name="arrow-up-right" size={18} />
+              </a>
+              <p>
+                O e-book é vendido pela Amazon. O valor e a disponibilidade são os da loja Kindle
+                no momento da compra. {product.uiclapUrl ? "A edição física está disponível na UICLAP." : ""}
+              </p>
+            </>
+          )}
+        </div>
+
+        {product.includes && (
+          <>
+            <h2 class="h3" style="margin-top:34px;margin-bottom:6px">O que vem na caixa</h2>
+            <ul class="includes-list">
+              {product.includes.map((item) => <li>{item}</li>)}
+            </ul>
+          </>
+        )}
+
+        {product.production && (
+          <p class="trigger-note" style="border-left-color:var(--cyan);background:rgba(127,231,245,0.06)">
+            <strong style="color:var(--cyan)">Produção:</strong> {product.production}
+          </p>
+        )}
+
+        <dl class="details">
+          {product.pages && (
+            <div><dt>Páginas</dt><dd>{product.pages}</dd></div>
+          )}
+          {product.publisher && (
+            <div><dt>Publicação</dt><dd>{product.publisher}</dd></div>
+          )}
+          {product.publishedAt && (
+            <div>
+              <dt>Lançamento</dt>
+              <dd>
+                {new Date(`${product.publishedAt}T12:00:00`).toLocaleDateString("pt-BR", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </dd>
+            </div>
+          )}
+          {product.dimensions && (
+            <div><dt>Dimensões</dt><dd>{product.dimensions}</dd></div>
+          )}
+          <div><dt>Formato</dt><dd>{product.format}</dd></div>
+          <div><dt>Série</dt><dd>{s?.name ?? "Fora das séries"}</dd></div>
+          {product.uiclapUrl && (
+            <div>
+              <dt>Edição física</dt>
+              <dd><a href={product.uiclapUrl} target="_blank" rel="noopener" style="color:var(--cyan)">Ver na UICLAP ↗</a></dd>
+            </div>
+          )}
+        </dl>
+
+        <div class="prose" style="margin-top:38px">
+          <h2>Sinopse</h2>
+          {product.synopsis.map((paragraph) => <p>{paragraph}</p>)}
+          {product.triggers && (
+            <p class="trigger-note">
+              <strong>Aviso de conteúdo:</strong> {product.triggers}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {siblings.length > 0 && (
+    <section class="section section--tight" style="border-top:1px solid var(--line)">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <p class="eyebrow">Continue a leitura</p>
+            <h2 class="h2">Outras obras do Astraverso.</h2>
+          </div>
+          <a class="link-arrow" href={url("/livros/")}>Ver todas</a>
+        </div>
+        <ProductGrid products={siblings} />
+      </div>
+    </section>
+  )}
+</Base>

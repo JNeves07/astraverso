@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050F16"/><stop offset="1" stop-color="#0C3038"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="290" y1="300" x2="520" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DFFDFF" stop-opacity=".28"/><stop offset="1" stop-color="#7FE7F5" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="400" y1="470" x2="400" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9FBFF"/><stop offset="1" stop-color="#8FDDE8"/>
+    </linearGradient>
+    <radialGradient id="flame" cx=".5" cy=".55" r=".5">
+      <stop stop-color="#FFF8D6"/><stop offset=".55" stop-color="#FFD98A"/><stop offset="1" stop-color="#FF9D5C" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="stars" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="20" r="1.2" fill="#D8FBFF" opacity=".5"/><circle cx="58" cy="52" r="1" fill="#D8FBFF" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#stars)"/>
+  <circle cx="400" cy="500" r="280" stroke="#7FE7F5" stroke-opacity=".1"/>
+  <g filter="url(#glow)">
+    <ellipse cx="400" cy="352" rx="42" ry="72" fill="url(#flame)" opacity=".85"/>
+  </g>
+  <path d="M400 306c22 30 30 48 30 64 0 20-14 34-30 34s-30-14-30-34c0-16 8-34 30-64Z" fill="#FFF3C9"/>
+  <path d="M400 338c10 16 14 26 14 34 0 10-6 17-14 17s-14-7-14-17c0-8 4-18 14-34Z" fill="#FFB56B"/>
+  <path d="M300 470h200v310c0 22-18 40-40 40h-120c-22 0-40-18-40-40V470Z" fill="url(#glass)" stroke="#BFF6FF" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M300 540h200v225c0 22-18 40-40 40h-120c-22 0-40-18-40-40V540Z" fill="url(#wax)" opacity=".55"/>
+  <path d="M300 540c40 22 60-14 100 8s60-18 100 4v-42H300v30Z" fill="#EAFDFF" opacity=".7"/>
+  <rect x="316" y="500" width="168" height="92" rx="4" fill="#071820" fill-opacity=".62" stroke="#7FE7F5" stroke-opacity=".5"/>
+  <g transform="translate(400 546)" stroke="#D8FBFF" stroke-width="2.4">
+    <path d="M0-22 18 0 0 22-18 0Z"/><path d="M0-11 9 0 0 11-9 0Z" opacity=".6"/>
+  </g>
+  <path d="M370 620h60" stroke="#071820" stroke-width="2" opacity=".35"/>
+  <g opacity=".85" font-family="ui-monospace, monospace" fill="#D8FBFF" font-size="16" letter-spacing="5">
+    <text x="400" y="880" text-anchor="middle">CASA DE INVERNO · 180 G</text>
+  </g>
+  <g opacity=".55" font-family="ui-monospace, monospace" fill="#9FEAF3" font-size="13" letter-spacing="3">
+    <text x="400" y="912" text-anchor="middle">CEDRO · BERGAMOTA · MADEIRA</text>
+  </g>
+</svg>

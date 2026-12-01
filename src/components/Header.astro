@@ -1,0 +1,46 @@
+---
+import Icon from "./Icon.astro";
+import { nav } from "../data/site";
+import { url } from "../lib/paths";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(url(href));
+---
+
+<div class="announce">
+  <span>Pré-venda aberta · lembranças do Astraverso</span>
+  <span class="announce__sep announce__hide">/</span>
+  <a class="announce__hide" href={url("/lembrancas/")}>Conhecer a coleção →</a>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={url("/")}>
+      <img class="brand__mark" src={url("/favicon.svg")} alt="" width="34" height="34" />
+      <span class="brand__text">
+        <span class="brand__name">Astraverso</span>
+        <span class="brand__sub">Loja oficial · Alycia Carvalho</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal">
+      {nav.map((item) => (
+        <a href={url(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Buscar no catálogo" aria-haspopup="dialog">
+        <Icon name="search" />
+      </button>
+      <button class="cart-label" type="button" data-cart-open aria-haspopup="dialog">
+        <Icon name="bag" size={18} />
+        <span>Sacola</span>
+        <span class="cart-count" data-cart-count aria-hidden="true">0</span>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" data-menu-open aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>

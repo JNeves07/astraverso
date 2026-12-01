@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import { url } from "../../lib/paths";
+---
+
+<Base title="Pedido gerado" description="Resumo do seu pedido no Astraverso." noindex>
+  <section class="section" data-order-page>
+    <div class="container confirm">
+      <div class="confirm__mark">
+        <Icon name="check" size={30} />
+      </div>
+      <p class="eyebrow eyebrow--plain" style="justify-content:center">Pedido de reserva</p>
+      <h1>Obrigada, <span data-order-name>leitora</span>.</h1>
+      <p>
+        Seu pedido foi gerado com o código abaixo. Falta um passo: envie o resumo para a
+        autora pelo WhatsApp ou por e-mail. Ela confirma disponibilidade, frete e forma de
+        pagamento antes de qualquer cobrança.
+      </p>
+
+      <div class="confirm__code">
+        <Icon name="diamond" size={15} />
+        <span data-order-code>—</span>
+      </div>
+
+      <div class="confirm__summary">
+        <h2>Resumo</h2>
+        <div data-order-summary></div>
+      </div>
+
+      <div class="confirm__actions">
+        <a class="btn btn--lg" href="#" data-order-whatsapp target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Enviar pelo WhatsApp
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#" data-order-email>
+          <Icon name="mail" size={18} />
+          Enviar por e-mail
+        </a>
+        <button class="btn btn--ghost btn--lg" type="button" data-order-copy>
+          <Icon name="copy" size={17} />
+          Copiar resumo
+        </button>
+      </div>
+
+      <p style="font-size:11.5px;color:var(--muted-2)">
+        O botão do WhatsApp abre uma conversa com a mensagem pronta. Se o aplicativo não abrir,
+        copie o resumo e envie para <a href={`mailto:${site.email}`} style="color:var(--cyan)">{site.email}</a>.
+      </p>
+
+      <div class="confirm__actions" style="margin-top:34px">
+        <a class="btn btn--sm" href={url("/livros/")}>Continuar explorando</a>
+        <a class="btn btn--sm btn--ghost" href={url("/politicas/")}>Trocas, envio e privacidade</a>
+      </div>
+    </div>
+  </section>
+</Base>

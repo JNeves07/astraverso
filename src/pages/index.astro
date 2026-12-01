@@ -1,0 +1,351 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import { books, booksInSeries, formatBRL, readingOrder, series, productById } from "../data/catalog";
+import { site } from "../data/site";
+import { absolute, url } from "../lib/paths";
+
+const featured = productById("livro-nao-dedico-este-livro-a-voce")!;
+const highlight = [
+  "livro-lagrimas-de-diamante",
+  "livro-tear-de-prata",
+  "livro-a-maldicao-da-morte-invernal",
+  "livro-as-regras-supremas-da-libertina",
+]
+  .map((id) => productById(id)!)
+  .filter(Boolean);
+const order = readingOrder();
+const seriesCount = series.filter((s) => s.id !== "avulsos").length;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    name: "Astraverso — Loja Oficial",
+    url: site.url,
+    description: site.description,
+    image: absolute("/art/og-astraverso.png"),
+    founder: { "@type": "Person", name: site.author },
+    sameAs: [site.instagram, site.amazon, site.uiclap, site.goodreads],
+    address: { "@type": "PostalAddress", addressCountry: "BR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Livros de Alycia Carvalho",
+    itemListElement: order.map((book, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: book.name,
+      url: absolute(`/produto/${book.slug}/`),
+    })),
+  },
+];
+---
+
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Loja oficial · desde 2020</p>
+        <h1>Um universo<br />de <em>diamantes</em><br />e tempestades.</h1>
+        <p class="hero__lead">
+          Os livros de <strong>Alycia Carvalho</strong> em um só lugar: fantasia de portal,
+          romance histórico e lembranças feitas para quem lê até o fim. E-books na Amazon,
+          edição física e pré-venda de peças do Astraverso.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href={url("/livros/")}>
+            Explorar os livros
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a class="btn btn--lg btn--ghost" href={url("/lembrancas/")}>
+            Ver lembranças
+            <Icon name="sparkle" size={18} />
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <strong>{books.length}</strong>
+            <span>obras disponíveis na Amazon</span>
+          </div>
+          <div class="hero__stat">
+            <strong>{seriesCount}</strong>
+            <span>séries no Astraverso</span>
+          </div>
+          <div class="hero__stat">
+            <strong>1</strong>
+            <span>edição física com pedido direto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__orbit"></div>
+        <div class="hero__glow"></div>
+        <div class="hero__cover hero__cover--left">
+          <img src={url("/covers/tear-de-prata-400.webp")} alt="" width="400" height="600" />
+        </div>
+        <div class="hero__cover hero__cover--right">
+          <img src={url("/covers/a-maldicao-da-morte-invernal-400.webp")} alt="" width="400" height="566" />
+        </div>
+        <div class="hero__cover hero__cover--main">
+          <img src={url("/covers/lagrimas-de-diamante-800.webp")} alt="" width="800" height="1200" fetchpriority="high" />
+        </div>
+        <div class="hero__cover hero__cover--bottom">
+          <img src={url("/covers/as-regras-supremas-da-libertina-400.webp")} alt="" width="400" height="600" />
+        </div>
+        <div class="hero__seal">
+          <div>
+            <span>✦</span>
+            ASTRAVERSO<br />OFICIAL
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <div class="marquee__group">
+          <span>Lágrimas de Diamante</span><i>◆</i>
+          <span>Casa de Inverno</span><i>◆</i>
+          <span>Os Saint-Aulaire</span><i>◆</i>
+          <span>Erytheia</span><i>◆</i>
+          <span>Artefatos Primordiais</span><i>◆</i>
+          <span>Meu Brasil é assim</span><i>◆</i>
+          <span>Pré-venda de lembranças</span><i>◆</i>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__text">
+          <p class="eyebrow">Em destaque</p>
+          <h2 class="h2">Comece pelo que está<br /><em style="font-style:italic;color:var(--cyan)">mais perto de você.</em></h2>
+          <p>Quatro portas de entrada no Astraverso — da fantasia épica ao romance contemporâneo.</p>
+        </div>
+        <a class="link-arrow" href={url("/livros/")}>Catálogo completo</a>
+      </div>
+      <ProductGrid products={highlight} />
+    </div>
+  </section>
+
+  <section class="section feature">
+    <div class="container feature__grid">
+      <div class="feature__media reveal">
+        <img src={url(featured.cover)} alt={featured.coverAlt} width="800" height="1000" loading="lazy" />
+      </div>
+      <div class="feature__body reveal">
+        <p class="eyebrow">Edição física · UICLAP</p>
+        <p class="feature__quote">
+          “Para o garoto que eu amei demais e partiu meu coração:
+          <em>não dedico este livro a você.</em>”
+        </p>
+        <dl class="feature__meta">
+          <div>
+            <dt>Páginas</dt>
+            <dd>{featured.pages}</dd>
+          </div>
+          <div>
+            <dt>Formato</dt>
+            <dd>{featured.dimensions}</dd>
+          </div>
+          <div>
+            <dt>Publicação</dt>
+            <dd>25 de outubro de 2023</dd>
+          </div>
+          <div>
+            <dt>Editora</dt>
+            <dd>{featured.publisher}</dd>
+          </div>
+        </dl>
+        <div class="feature__buy">
+          <div class="price-line">
+            <s>{formatBRL(featured.priceCents)}</s>
+            <strong>{formatBRL(featured.salePriceCents ?? featured.priceCents)}</strong>
+            <small>Preço de capa · frete confirmado no atendimento</small>
+          </div>
+          <a class="btn" href={url(`/produto/${featured.slug}/`)}>
+            Pedir a edição física
+            <Icon name="arrow-right" size={17} />
+          </a>
+          <a class="btn btn--ghost" href={featured.amazonUrl} target="_blank" rel="noopener">
+            Kindle
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__text">
+          <p class="eyebrow">A ordem do Astraverso</p>
+          <h2 class="h2">Por onde começar<br />a leitura.</h2>
+          <p>
+            As séries podem ser lidas de forma independente, mas esta é a ordem cronológica
+            sugerida para quem quer atravessar tudo. Os títulos físicos e digitais estão
+            disponíveis nos links de cada obra.
+          </p>
+        </div>
+        <a class="link-arrow" href={url("/universo/")}>Conhecer o universo</a>
+      </div>
+
+      <div class="order-list reveal">
+        {order.map((book, i) => (
+          <div class="order-item">
+            <span class="order-item__num">{String(i + 1).padStart(2, "0")}</span>
+            <div class="order-item__cover">
+              <img src={url(book.cover)} alt="" width="116" height="174" loading="lazy" />
+            </div>
+            <div>
+              <div class="order-item__title">{book.name}</div>
+              <div class="order-item__meta">
+                {book.seriesId ? series.find((s) => s.id === book.seriesId)?.name : "Fora das séries"}
+                {book.seriesOrder ? ` · ${book.seriesOrder === 2.5 || book.seriesOrder === 4.5 ? "spin-off" : `livro ${book.seriesOrder}`}` : ""}
+              </div>
+            </div>
+            <a class="order-item__buy" href={url(`/produto/${book.slug}/`)}>
+              Ver obra <Icon name="arrow-right" size={13} />
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <p class="order-note">
+        <Icon name="diamond" size={15} />
+        <span>
+          <strong>Dica:</strong> “Princesa do Abismo” e “Generais de Sombras” são novelas e
+          spin-offs. Podem ser lidos depois do volume correspondente da série principal.
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__text">
+          <p class="eyebrow">Séries</p>
+          <h2 class="h2">Três mundos.<br />Uma mesma constelação.</h2>
+        </div>
+        <a class="link-arrow" href={url("/universo/")}>Mapa do universo</a>
+      </div>
+
+      <div class="series-grid">
+        {series.map((s, i) => {
+          const titles = booksInSeries(s.id);
+          return (
+            <a class="series-card reveal" href={url(`/livros/?serie=${s.id}`)} style={`color:${s.accent}`}>
+              <span class="series-card__orb" aria-hidden="true"></span>
+              <span class="series-card__num">SÉRIE / 0{i + 1}</span>
+              <h3 style="color:var(--ice)">{s.name}</h3>
+              <span class="series-card__tag" style={`color:${s.accent}`}>{s.tagline}</span>
+              <p>{s.description}</p>
+              <div class="series-card__titles">
+                {titles.map((t) => <span>{t.name}</span>)}
+                {titles.length === 0 && <span>Em breve</span>}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="preorder-band reveal">
+        <div>
+          <p class="eyebrow">Lembranças · pré-venda</p>
+          <h3>O universo também cabe na sua estante.</h3>
+          <p>
+            Marcadores, pôsteres, velas e uma caixa de colecionador inspirada nas séries.
+            As peças são produzidas sob demanda: você reserva agora, a autora confirma
+            produção, frete e prazo antes de qualquer pagamento.
+          </p>
+        </div>
+        <a class="btn btn--lg" href={url("/lembrancas/")}>
+          Ver a coleção
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container author-grid">
+      <div class="author-card reveal">
+        <div class="author-card__art">
+          <span class="author-card__monogram" aria-hidden="true">AC</span>
+        </div>
+        <div class="author-card__caption">
+          <span>Alycia Carvalho</span>
+          <span>Autora &amp; ilustradora</span>
+        </div>
+      </div>
+      <div class="author-copy reveal">
+        <p class="eyebrow">Sobre a autora</p>
+        <h2 class="h2">Histórias que atravessam<br />mundos — e leitores.</h2>
+        <p style="margin-top:20px">
+          {site.authorBio}
+        </p>
+        <p>
+          O Astraverso reúne séries interligadas por artefatos, cidades e personagens que
+          reaparecem em livros diferentes. A loja oficial é o ponto de encontro entre os
+          e-books publicados na Amazon, a edição física da UICLAP e as lembranças criadas
+          para a comunidade de leitores.
+        </p>
+        <div class="author-social">
+          <a class="btn btn--sm btn--ghost" href={url("/autora/")}>Conhecer a autora</a>
+          <a class="btn btn--sm btn--ghost" href={site.instagram} target="_blank" rel="noopener">
+            <Icon name="instagram" size={16} />
+            @alyciabcarvalho
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="newsletter reveal">
+        <div class="newsletter__grid">
+          <div>
+            <p class="eyebrow">Fique em órbita</p>
+            <h2>Novidades, pré-vendas e bastidores.</h2>
+            <p>
+              Receba os lançamentos do Astraverso e avisos de pré-venda das lembranças.
+              Sem spam: só o que acontece no universo.
+            </p>
+          </div>
+          <form class="newsletter__form" data-newsletter action={`mailto:${site.email}`} method="post" enctype="text/plain">
+            <div class="field">
+              <label for="news-email">Seu e-mail</label>
+              <input id="news-email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email" />
+              <small>Ao enviar, seu cliente de e-mail será aberto.</small>
+            </div>
+            <button class="btn" type="submit">Quero receber</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelector("[data-newsletter]")?.addEventListener("submit", (event) => {
+    const form = event.currentTarget as HTMLFormElement;
+    const email = (form.querySelector("input") as HTMLInputElement).value;
+    form.action = `mailto:contatoalyciacarvalho@gmail.com?subject=${encodeURIComponent("Quero receber novidades do Astraverso")}&body=${encodeURIComponent(`Olá! Meu e-mail é ${email} e quero receber novidades do Astraverso.`)}`;
+  });
+</script>

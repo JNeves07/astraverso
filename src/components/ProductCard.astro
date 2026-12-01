@@ -1,0 +1,100 @@
+---
+import Icon from "./Icon.astro";
+import { formatBRL, kindLabels, seriesById, type Product } from "../data/catalog";
+import { url } from "../lib/paths";
+
+interface Props {
+  product: Product;
+  showQuick?: boolean;
+}
+
+const { product, showQuick = true } = Astro.props;
+const s = seriesById(product.seriesId);
+const price = product.salePriceCents ?? product.priceCents;
+const isCart = product.purchase === "cart";
+const buyHref = isCart ? url(`/produto/${product.slug}/`) : product.amazonUrl;
+---
+
+<article
+  class={`product-card product-card--${product.kind}`}
+  data-product-card
+  data-product-wrap
+  data-series={product.seriesId ?? ""}
+  data-kind={product.kind}
+>
+  <div class="product-card__media">
+    <div class="product-card__badges">
+      {product.badge && <span class="pill">{product.badge}</span>}
+      {product.availability === "PRE_ORDER" && <span class="pill pill--gold">Pré-venda</span>}
+    </div>
+
+    <a href={url(`/produto/${product.slug}/`)} tabindex="-1" aria-hidden="true">
+      <img
+        src={url(product.cover)}
+        alt={product.coverAlt}
+        width="800"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+
+    {showQuick && (
+      <div class="product-card__quick">
+        {isCart ? (
+          <button
+            class="btn btn--sm"
+            type="button"
+            data-add
+            data-id={product.id}
+            data-qty="1"
+          >
+            <Icon name="bag" size={15} />
+            Adicionar
+          </button>
+        ) : (
+          <a class="btn btn--sm btn--ghost" href={product.amazonUrl} target="_blank" rel="noopener">
+            Ver na Amazon
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__kicker">
+      <b>{kindLabels[product.kind]}</b>
+      <span aria-hidden="true">·</span>
+      <span>{s ? s.name : product.format}</span>
+    </div>
+
+    <h3 class="product-card__title">
+      <a href={url(`/produto/${product.slug}/`)}>{product.name}</a>
+    </h3>
+
+    <p class="product-card__desc">{product.shortDescription}</p>
+
+    <div class="product-card__foot">
+      <div class="product-card__price">
+        {product.salePriceCents && <s>{formatBRL(product.priceCents)}</s>}
+        <strong>{formatBRL(price)}</strong>
+      </div>
+
+      {product.rating ? (
+        <span class="product-card__rating">
+          <i aria-hidden="true">★</i>
+          {product.rating.value.toFixed(1)}
+          <span class="muted">({product.rating.count})</span>
+        </span>
+      ) : (
+        <span class="product-card__rating muted">{product.format}</span>
+      )}
+
+      <a class="product-card__action" href={buyHref} target={isCart ? undefined : "_blank"} rel={isCart ? undefined : "noopener"}>
+        {isCart ? "Ver peça" : "Comprar"}
+        <Icon name={isCart ? "arrow-right" : "arrow-up-right"} size={13} />
+      </a>
+    </div>
+  </div>
+</article>

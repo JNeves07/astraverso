@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06141C"/><stop offset="1" stop-color="#0B2E37"/>
+    </linearGradient>
+    <linearGradient id="box" x1="200" y1="520" x2="600" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E3F4B"/><stop offset="1" stop-color="#071F27"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="200" y1="300" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12505D"/><stop offset="1" stop-color="#0A2B34"/>
+    </linearGradient>
+    <linearGradient id="book" x1="330" y1="350" x2="470" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAFDFF"/><stop offset="1" stop-color="#8FDDE8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="stars" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="22" r="1.2" fill="#D8FBFF" opacity=".5"/><circle cx="58" cy="54" r="1" fill="#D8FBFF" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#stars)"/>
+  <circle cx="400" cy="540" r="290" stroke="#7FE7F5" stroke-opacity=".1"/>
+  <g filter="url(#glow)" opacity=".9">
+    <circle cx="400" cy="330" r="120" fill="#7FE7F5" opacity=".08"/>
+  </g>
+  <!-- objetos saindo da caixa -->
+  <rect x="330" y="330" width="140" height="230" rx="4" fill="url(#book)" transform="rotate(-8 400 445)"/>
+  <path d="M352 360v170M400 352v170M448 344v170" stroke="#0B3340" stroke-opacity=".45" stroke-width="2" transform="rotate(-8 400 445)"/>
+  <g transform="rotate(12 500 420)">
+    <rect x="480" y="300" width="86" height="250" rx="6" fill="#0B2B34" stroke="#7FE7F5" stroke-opacity=".5"/>
+    <circle cx="523" cy="380" r="26" stroke="#9FEAF3" stroke-width="2"/>
+    <path d="M523 410v70" stroke="#7FE7F5" stroke-opacity=".6"/>
+  </g>
+  <g transform="rotate(-18 290 430)">
+    <path d="M270 330h36v150c0 12-8 22-18 30-10-8-18-18-18-30V330Z" fill="#DFFDFF" opacity=".8"/>
+  </g>
+  <!-- caixa -->
+  <path d="M190 560h420v250c0 18-14 32-32 32H222c-18 0-32-14-32-32V560Z" fill="url(#box)" stroke="#7FE7F5" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M170 520h460v60c0 10-8 18-18 18H188c-10 0-18-8-18-18v-60Z" fill="url(#lid)" stroke="#7FE7F5" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M400 520v322" stroke="#7FE7F5" stroke-opacity=".18"/>
+  <g filter="url(#glow)" transform="translate(400 682)" stroke="#DFFDFF" stroke-width="2.6">
+    <path d="M0-52 38 0 0 52-38 0Z"/>
+    <path d="M0-30 20 0 0 30-20 0Z" opacity=".65"/>
+  </g>
+  <path d="M260 610h280" stroke="#7FE7F5" stroke-opacity=".25"/>
+  <g opacity=".85" font-family="ui-monospace, monospace" fill="#D8FBFF" font-size="17" letter-spacing="6">
+    <text x="400" y="900" text-anchor="middle">CAIXA COLECIONADOR · Nº 01</text>
+  </g>
+  <g opacity=".5" font-family="ui-monospace, monospace" fill="#9FEAF3" font-size="13" letter-spacing="3">
+    <text x="400" y="932" text-anchor="middle">LIVRO · MARCADOR · PÔSTER · VELA</text>
+  </g>
+</svg>

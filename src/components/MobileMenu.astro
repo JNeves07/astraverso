@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+import { nav, site } from "../data/site";
+import { series } from "../data/catalog";
+import { url } from "../lib/paths";
+---
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" data-mobile-menu>
+  <div class="mobile-menu__top">
+    <a class="brand" href={url("/")}>
+      <img class="brand__mark" src={url("/favicon.svg")} alt="" width="34" height="34" />
+      <span class="brand__text">
+        <span class="brand__name">Astraverso</span>
+        <span class="brand__sub">Loja oficial</span>
+      </span>
+    </a>
+    <button class="icon-btn" type="button" data-menu-close aria-label="Fechar menu">
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <nav aria-label="Menu principal">
+    {nav.map((item, i) => (
+      <a href={url(item.href)}>
+        <span>0{i + 1}</span>{item.label}
+      </a>
+    ))}
+    <a href={url("/sacola/")}><span>0{nav.length + 1}</span>Sacola</a>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    {series.map((s) => <a href={url(`/livros/?serie=${s.id}`)}>{s.name}</a>)}
+    <a href={site.instagram} target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</div>

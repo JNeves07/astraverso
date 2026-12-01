@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import { url } from "../../lib/paths";
+---
+
+<Base title="Sua sacola" description="Revise os itens da sua sacola do Astraverso e siga para o pedido." noindex>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span> <span>Sacola</span>
+      </nav>
+      <div class="page-hero__inner">
+        <p class="eyebrow">Pedido</p>
+        <h1>Sua sacola.</h1>
+        <p>Confira as obras e lembranças antes de seguir. O frete é estimado na próxima etapa; nada é cobrado pelo site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" data-cart-page>
+    <div class="container cart-page">
+      <div>
+        <div class="cart-table" data-cart-table></div>
+        <div class="catalog-empty" data-cart-page-empty>
+          <p style="margin:0 0 14px">Sua sacola está vazia.</p>
+          <a class="btn btn--sm" href={url("/livros/")}>Explorar os livros</a>
+        </div>
+      </div>
+
+      <aside class="summary" data-cart-page-content hidden>
+        <h2>Resumo</h2>
+        <div class="summary__line"><span>Subtotal</span><b data-cart-subtotal>R$ 0,00</b></div>
+        <div class="summary__line"><span>Frete</span><b>Estimado no checkout</b></div>
+        <div class="summary__total"><span>Total</span><strong data-cart-subtotal>R$ 0,00</strong></div>
+        <a class="btn btn--block" href={url("/checkout/")}>
+          Continuar pedido
+          <Icon name="arrow-right" size={17} />
+        </a>
+        <p class="summary__note">
+          {site.orderNote} Os e-books são comprados diretamente na Amazon e não entram na sacola.
+        </p>
+        <a class="link-arrow" href={url("/livros/")} style="margin-top:18px">Continuar comprando</a>
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+import { products } from "../data/catalog";
+
+const searchIndex = products.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  kind: p.kind,
+  format: p.format,
+  price: p.salePriceCents ?? p.priceCents,
+  cover: p.cover,
+}));
+---
+
+<div class="search-modal" role="dialog" aria-modal="true" aria-label="Buscar no catálogo" aria-hidden="true" data-search-modal>
+  <div class="search-panel">
+    <div class="search-panel__input">
+      <Icon name="search" size={19} />
+      <input
+        type="search"
+        placeholder="Busque por livro, série ou lembrança…"
+        aria-label="Buscar no catálogo"
+        autocomplete="off"
+        data-search-input
+      />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" data-search-results></div>
+    <div class="search-hint">
+      <span>Dica: procure por “diamante”, “inverno” ou “marcador”.</span>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)}></script>

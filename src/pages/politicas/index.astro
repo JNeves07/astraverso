@@ -1,0 +1,127 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import { url } from "../../lib/paths";
+---
+
+<Base
+  title="Trocas, envio e privacidade"
+  description="Como funcionam pedidos, frete, pré-venda, trocas e privacidade na loja oficial do Astraverso."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span> <span>Políticas</span>
+      </nav>
+      <div class="page-hero__inner">
+        <p class="eyebrow">Transparência</p>
+        <h1>Pedidos, envio<br />e privacidade.</h1>
+        <p>
+          Regras simples para você saber exatamente o que acontece entre a reserva e a
+          chegada do seu pedido. Em caso de dúvida, fale com a autora antes de finalizar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container prose" style="max-width:780px">
+      <h2>Como o pedido funciona</h2>
+      <p>
+        O site do Astraverso é uma vitrine. Ele monta a sacola, estima o frete e gera um
+        resumo do pedido — mas <strong>não processa pagamentos</strong>. Ao finalizar, você
+        envia o resumo para a autora pelo WhatsApp ou e-mail. A partir daí, ela confirma
+        disponibilidade, valor final do frete e forma de pagamento (Pix ou outra combinada).
+      </p>
+      <p>
+        Nenhuma cobrança é feita antes dessa confirmação. Se um item não estiver disponível,
+        você será avisada antes de qualquer pagamento.
+      </p>
+
+      <h2 style="margin-top:44px">Livros digitais</h2>
+      <p>
+        Os e-books são vendidos pela Amazon Kindle e não passam pela sacola do site. A compra,
+        o pagamento, a entrega do arquivo e o suporte são da Amazon. Os links desta loja levam
+        direto para a página oficial de cada obra.
+      </p>
+
+      <h2 style="margin-top:44px">Frete e prazo</h2>
+      <p>
+        O frete mostrado no checkout é uma <strong>estimativa por região</strong>, calculada a
+        partir do CEP. O valor final considera peso, formato e modalidade escolhida, e é
+        confirmado no atendimento. O prazo de produção das lembranças é somado ao prazo de
+        transporte.
+      </p>
+      <ul style="display:grid;gap:8px;margin:16px 0 0;padding-left:18px;list-style:disc;color:var(--muted);font-size:14px">
+        <li>Livro físico: envio pela UICLAP ou pela autora, conforme o pedido.</li>
+        <li>Lembranças: produção sob demanda, com prazo informado em cada peça.</li>
+        <li>Pedidos mistos podem ser enviados em mais de uma remessa.</li>
+      </ul>
+
+      <h2 style="margin-top:44px">Pré-venda de lembranças</h2>
+      <p>
+        As lembranças estão em pré-venda. Isso significa que a peça ainda não está pronta em
+        estoque: ela é produzida depois da confirmação da lista de reservas. As imagens são
+        ilustrações conceituais; o produto final pode ter pequenas variações de cor e acabamento.
+      </p>
+
+      <h2 style="margin-top:44px">Trocas e devoluções</h2>
+      <p>
+        Compras online têm direito de arrependimento em até 7 dias corridos após o recebimento,
+        conforme o Código de Defesa do Consumidor. Produtos com defeito de impressão ou de
+        produção são substituídos após contato e envio de fotos. Para iniciar, escreva para
+        <a href={`mailto:${site.email}`} style="color:var(--cyan)">{site.email}</a> com o código do pedido.
+      </p>
+
+      <h2 style="margin-top:44px" id="faq">Perguntas frequentes</h2>
+      <div class="faq">
+        <details open>
+          <summary>Preciso de conta para comprar?</summary>
+          <p>Não. A sacola fica salva neste navegador e o pedido é enviado pelo WhatsApp ou e-mail.</p>
+        </details>
+        <details>
+          <summary>Posso pagar com cartão?</summary>
+          <p>A forma de pagamento é combinada no atendimento. O site não armazena dados de cartão.</p>
+        </details>
+        <details>
+          <summary>Os preços dos e-books são os mesmos da Amazon?</summary>
+          <p>Sim. A loja reproduz o preço publicado na Amazon na data da última atualização. O valor válido é sempre o da página da Amazon no momento da compra.</p>
+        </details>
+        <details>
+          <summary>Vocês enviam para todo o Brasil?</summary>
+          <p>Sim, pelos Correios ou transportadora, conforme o CEP e o formato do pedido. O valor é confirmado no atendimento.</p>
+        </details>
+        <details>
+          <summary>Como acompanho meu pedido?</summary>
+          <p>Pelo WhatsApp ou e-mail usado no atendimento. O código gerado no site (AST-…) ajuda a identificar a reserva.</p>
+        </details>
+      </div>
+
+      <h2 style="margin-top:44px">Privacidade</h2>
+      <p>
+        Os dados preenchidos no checkout (nome, e-mail, telefone, CEP e endereço) são usados
+        apenas para montar o resumo do pedido e combinar a entrega. Eles não passam por um
+        servidor desta loja: o resumo é montado no seu navegador e enviado por você mesmo pelo
+        WhatsApp ou e-mail. A sacola fica no <code>localStorage</code> do navegador e pode ser
+        apagada a qualquer momento limpando os dados do site.
+      </p>
+      <p>
+        A loja não usa pixels de rastreamento, login ou banco de dados próprio. Links para
+        Amazon, UICLAP, Instagram e Goodreads seguem as políticas dessas plataformas.
+      </p>
+
+      <div class="preorder-band" style="margin-top:48px">
+        <div>
+          <p class="eyebrow">Ficou com dúvida?</p>
+          <h3>Fale com a autora.</h3>
+          <p>Atendimento por e-mail e Instagram oficial.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" size={16} /> E-mail</a>
+          <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

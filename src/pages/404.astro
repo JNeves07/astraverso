@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import { books } from "../data/catalog";
+import { url } from "../lib/paths";
+
+const suggestions = books.filter((b) => b.featured || b.badge).slice(0, 4);
+---
+
+<Base title="Página não encontrada" description="A página que você procura saiu de órbita." noindex>
+  <section class="section">
+    <div class="container" style="text-align:center">
+      <p class="eyebrow" style="justify-content:center">Erro 404</p>
+      <h1 style="font-family:var(--font-display);font-size:clamp(3.4rem,10vw,7.5rem);line-height:.9;letter-spacing:-.02em">
+        Fora de <em style="font-style:italic;color:var(--cyan)">órbita</em>.
+      </h1>
+      <p class="lead" style="margin:22px auto 0;text-align:left;max-width:46ch;color:var(--muted)">
+        A página que você procura não existe — ou foi movida para outro canto do Astraverso.
+        Tente voltar ao início ou explorar o catálogo.
+      </p>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px">
+        <a class="btn" href={url("/")}>Voltar ao início</a>
+        <a class="btn btn--ghost" href={url("/livros/")}>Ver os livros</a>
+        <button class="btn btn--ghost" type="button" data-search-open>
+          <Icon name="search" size={16} /> Buscar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Talvez você goste</p>
+          <h2 class="h2">De volta à estante.</h2>
+        </div>
+      </div>
+      <ProductGrid products={suggestions} />
+    </div>
+  </section>
+</Base>

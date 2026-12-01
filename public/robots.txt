@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Checkout e confirmação não precisam ser indexados.
+Disallow: /astraverso/checkout/
+Disallow: /astraverso/pedido/
+Disallow: /astraverso/sacola/
+
+Sitemap: https://jneves07.github.io/astraverso/sitemap-index.xml

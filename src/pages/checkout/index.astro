@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import { url } from "../../lib/paths";
+---
+
+<Base
+  title="Finalizar pedido"
+  description="Informe seus dados para gerar o pedido do Astraverso. O frete é estimado e confirmado no atendimento."
+  noindex
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span>
+        <a href={url("/sacola/")}>Sacola</a> <span>/</span> <span>Pedido</span>
+      </nav>
+      <div class="page-hero__inner">
+        <p class="eyebrow">Checkout · pedido por atendimento</p>
+        <h1>Quase em órbita.</h1>
+        <p>
+          Preencha seus dados para gerar o resumo do pedido. Ele será enviado pelo WhatsApp
+          (ou e-mail) e a autora confirma disponibilidade, frete e pagamento antes de qualquer cobrança.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" data-checkout-page>
+    <div class="container checkout-grid">
+      <form class="checkout-form" data-checkout-form novalidate>
+        <div class="form-section">
+          <div class="form-section__head">
+            <h2>Seus dados</h2>
+            <span>01</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Como devo chamar você?" />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" required placeholder="(11) 90000-0000" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section__head">
+            <h2>Entrega</h2>
+            <span>02</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cep">CEP</label>
+              <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" required placeholder="00000-000" data-checkout-cep />
+              <small>Usado apenas para estimar o frete.</small>
+            </div>
+            <div class="field field--full">
+              <label for="endereco">Endereço completo</label>
+              <input id="endereco" name="endereco" type="text" autocomplete="street-address" required placeholder="Rua, número, complemento, bairro, cidade/UF" />
+            </div>
+            <div class="field field--full">
+              <label for="observacoes">Observações (opcional)</label>
+              <textarea id="observacoes" name="observacoes" placeholder="Ponto de referência, prazo, embalagem para presente…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section__head">
+            <h2>Confirmação</h2>
+            <span>03</span>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" name="aceite" required />
+            <span>
+              Li e aceito as condições de <a href={url("/politicas/")}>pré-venda, envio e privacidade</a>.
+              Entendo que o pedido só é cobrado após a confirmação de disponibilidade e frete.
+            </span>
+          </label>
+          <p style="margin:18px 0 0;font-size:11px;line-height:1.6;color:var(--muted-2)">
+            {site.orderNote}
+          </p>
+        </div>
+
+        <button class="btn btn--lg btn--block" type="submit" data-checkout-submit>
+          Gerar pedido
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </form>
+
+      <aside class="summary">
+        <h2>Seu pedido</h2>
+        <div class="checkout-lines" data-checkout-lines></div>
+        <div class="summary__line"><span>Itens</span><b><span data-checkout-count>0</span></b></div>
+        <div class="summary__line"><span>Subtotal</span><b data-checkout-subtotal>R$ 0,00</b></div>
+        <div class="summary__line"><span>Frete estimado</span><b data-checkout-shipping>Informe o CEP</b></div>
+        <div class="summary__total"><span>Total estimado</span><strong data-checkout-total>R$ 0,00</strong></div>
+        <p class="summary__note">
+          O frete é uma estimativa por região. O valor final depende do CEP, do peso e do
+          formato do pedido, e será confirmado no atendimento.
+        </p>
+        <a class="btn btn--ghost btn--block" href={url("/sacola/")} style="margin-top:12px">
+          <Icon name="arrow-left" size={16} />
+          Voltar à sacola
+        </a>
+      </aside>
+    </div>
+  </section>
+</Base>

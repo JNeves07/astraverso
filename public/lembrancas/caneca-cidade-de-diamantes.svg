@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06141C"/><stop offset="1" stop-color="#0B2D36"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="300" y1="360" x2="500" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FEFF"/><stop offset="1" stop-color="#B9E9F0"/>
+    </linearGradient>
+    <linearGradient id="skyline" x1="400" y1="520" x2="400" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B3340"/><stop offset="1" stop-color="#071820"/>
+    </linearGradient>
+    <pattern id="stars" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="20" r="1.2" fill="#D8FBFF" opacity=".5"/><circle cx="58" cy="54" r="1" fill="#D8FBFF" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#stars)"/>
+  <circle cx="400" cy="540" r="270" stroke="#7FE7F5" stroke-opacity=".1"/>
+  <path d="M556 430c58 0 92 38 92 92s-34 92-92 92" stroke="#DFFDFF" stroke-opacity=".5" stroke-width="22"/>
+  <path d="M244 390h312v286c0 58-46 104-104 104h-104c-58 0-104-46-104-104V390Z" fill="url(#ceramic)"/>
+  <path d="M244 390h312" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+  <ellipse cx="400" cy="392" rx="156" ry="26" fill="#D8FBFF" opacity=".55"/>
+  <path d="M262 470h276v196c0 48-38 86-86 86H348c-48 0-86-38-86-86V470Z" fill="url(#skyline)" opacity=".92"/>
+  <g stroke="#7FE7F5" stroke-width="2" opacity=".8">
+    <path d="M310 720V640h18v80M342 720V600h20v120M376 720V660h18v60M408 720V590h22v130M446 720V630h18v90M478 720V670h16v50"/>
+    <circle cx="430" cy="560" r="14"/>
+    <ellipse cx="430" cy="560" rx="30" ry="8" opacity=".6"/>
+  </g>
+  <path d="M280 470c0 24 54 40 120 40s120-16 120-40" stroke="#7FE7F5" stroke-opacity=".25"/>
+  <g opacity=".85" font-family="ui-monospace, monospace" fill="#D8FBFF" font-size="17" letter-spacing="6">
+    <text x="400" y="880" text-anchor="middle">ERYTHEIA · 325 ML</text>
+  </g>
+  <g opacity=".5" font-family="ui-monospace, monospace" fill="#9FEAF3" font-size="13" letter-spacing="3">
+    <text x="400" y="910" text-anchor="middle">CERÂMICA · MICRO-ONDAS</text>
+  </g>
+</svg>

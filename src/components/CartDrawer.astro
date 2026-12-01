@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { cartCatalog } from "../data/catalog";
+import { url } from "../lib/paths";
+---
+
+<div class="cart-overlay" data-cart-overlay></div>
+
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" data-cart-drawer>
+  <div class="cart-drawer__head">
+    <div>
+      <h2 id="cart-title">Sua sacola</h2>
+      <span data-cart-summary>0 itens</span>
+    </div>
+    <button class="icon-btn" type="button" data-cart-close aria-label="Fechar a sacola">
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <div class="cart-drawer__body" data-cart-body>
+    <div class="cart-empty">
+      <Icon name="bag" size={34} />
+      <p>Sua sacola está vazia. Os livros e lembranças do Astraverso esperam por você.</p>
+      <a class="btn btn--sm" href={url("/livros/")}>Explorar livros</a>
+    </div>
+  </div>
+
+  <div class="cart-drawer__foot" data-cart-foot hidden>
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong data-cart-total>R$ 0,00</strong>
+    </div>
+    <p class="cart-foot-note">
+      O frete é estimado no próximo passo. Nenhuma cobrança é feita pelo site.
+    </p>
+    <a class="btn btn--block" href={url("/checkout/")} data-cart-checkout>
+      Continuar pedido
+      <Icon name="arrow-right" size={17} />
+    </a>
+  </div>
+</aside>
+
+<script type="application/json" id="cart-catalog" set:html={JSON.stringify(cartCatalog)}></script>

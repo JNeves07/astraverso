@@ -1,0 +1,202 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { books, booksInSeries, series } from "../../data/catalog";
+import { site } from "../../data/site";
+import { absolute, url } from "../../lib/paths";
+
+const timeline = [
+  { year: "2020", title: "Lágrimas de Diamante", text: "O primeiro volume abre o Astraverso e apresenta Erytheia, a cidade de diamantes." },
+  { year: "2021", title: "Tear de Prata & Princesa do Abismo", text: "A série principal ganha continuação e a primeira novela, sobre Kolena Shinen." },
+  { year: "2022", title: "Alma de Chuva & Como Júpiter", text: "O terceiro volume aprofunda o Conselho; o conto “Como Júpiter” estreia a série Meu Brasil é assim." },
+  { year: "2023", title: "Coração de Cristal & A Maldição da Morte Invernal", text: "O quarto volume fecha um arco, enquanto Casa de Inverno estreia em outro canto do universo." },
+  { year: "2024", title: "Generais de Sombras & As Regras Supremas da Libertina", text: "Um spin-off histórico e o primeiro volume de Os Saint-Aulaire expandem o mapa." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "O universo Astraverso",
+  description: "Séries, ordem de leitura e mapa do universo literário de Alycia Carvalho.",
+  url: absolute("/universo/"),
+};
+---
+
+<Base
+  title="O universo"
+  description="Conheça o Astraverso: as séries Lágrimas de Diamante, Casa de Inverno e Os Saint-Aulaire, a ordem de leitura e os livros avulsos de Alycia Carvalho."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span> <span>Universo</span>
+      </nav>
+      <div class="page-hero__inner">
+        <p class="eyebrow">Mapa do Astraverso</p>
+        <h1>Mundos que se<br />comunicam.</h1>
+        <p>
+          O Astraverso é o guarda-chuva das histórias de Alycia Carvalho: séries de fantasia,
+          romance histórico e contos que compartilham cidades, artefatos e personagens. Cada
+          série funciona sozinha — mas, juntas, formam uma constelação.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="series-grid">
+        {series.map((s, i) => {
+          const list = booksInSeries(s.id);
+          return (
+            <article class="series-card" style={`color:${s.accent}`}>
+              <span class="series-card__orb" aria-hidden="true"></span>
+              <span class="series-card__num">SÉRIE / 0{i + 1}</span>
+              <h3 style="color:var(--ice)">{s.name}</h3>
+              <span class="series-card__tag" style={`color:${s.accent}`}>{s.tagline}</span>
+              <p>{s.description}</p>
+              <div class="series-card__titles">
+                {list.map((b) => (
+                  <a href={url(`/produto/${b.slug}/`)} style="color:var(--muted-2);font-size:10.5px">{b.name}</a>
+                ))}
+                {list.length === 0 && <span>Em breve</span>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Linha do tempo</p>
+          <h2 class="h2">Como o universo<br />foi publicado.</h2>
+          <p>As datas abaixo são as de publicação das obras, não a cronologia interna das histórias.</p>
+        </div>
+        <a class="link-arrow" href={url("/livros/")}>Ver catálogo</a>
+      </div>
+
+      <div class="timeline">
+        {timeline.map((item) => (
+          <div class="timeline__item">
+            <div class="timeline__year">{item.year}</div>
+            <div class="timeline__title">{item.title}</div>
+            <p class="timeline__text">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Ordem sugerida</p>
+          <h2 class="h2">Uma rota de leitura<br />pelo Astraverso.</h2>
+          <p>
+            Comece pela série principal, conheça os spin-offs no meio do caminho e depois
+            atravesse as outras séries. Nenhuma leitura é obrigatória para entender as demais.
+          </p>
+        </div>
+      </div>
+
+      <div class="universe-grid">
+        <div class="universe-card" style="--accent:rgba(127,231,245,.22)">
+          <span class="universe-card__num">01</span>
+          <div class="universe-card__meta">Fantasia de portal</div>
+          <h3>Lágrimas de Diamante</h3>
+          <p>
+            Aretta Rose, Nehra Mitra e a cidade de Erytheia. É a espinha dorsal do universo:
+            artefatos primordiais, reinos em guerra e uma protagonista que descobre não ser
+            apenas humana.
+          </p>
+        </div>
+        <div class="universe-card" style="--accent:rgba(185,212,234,.2)">
+          <span class="universe-card__num">02</span>
+          <div class="universe-card__meta">Fantasia sombria</div>
+          <h3>Casa de Inverno</h3>
+          <p>
+            Elizabeth Stark e uma maldição que atravessa gerações. Um tom mais frio e íntimo,
+            sobre luto, identidade e o que se está disposto a sacrificar para continuar.
+          </p>
+        </div>
+        <div class="universe-card" style="--accent:rgba(232,198,138,.2)">
+          <span class="universe-card__num">03</span>
+          <div class="universe-card__meta">Romance histórico</div>
+          <h3>Os Saint-Aulaire</h3>
+          <p>
+            Rhea Saint-Aulaire e a aristocracia de Leto. Bailes, acordos e libertinos com
+            regras próprias — a porta de entrada para quem prefere romance de época.
+          </p>
+        </div>
+        <div class="universe-card" style="--accent:rgba(255,180,162,.18)">
+          <span class="universe-card__num">04</span>
+          <div class="universe-card__meta">Avulsos e contos</div>
+          <h3>Fora das séries</h3>
+          <p>
+            “Não Dedico Este Livro a Você” e “Como Júpiter” mostram outras facetas da autora:
+            romance contemporâneo e um conto ambientado no Maranhão.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background:var(--ink-2);border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Todas as obras</p>
+          <h2 class="h2">{books.length} livros publicados.</h2>
+        </div>
+      </div>
+      <div class="product-grid">
+        {books.map((book) => <ProductCard product={book} showQuick={false} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:780px">
+      <h2>Perguntas sobre o universo</h2>
+      <div class="faq">
+        <details open>
+          <summary>Preciso ler na ordem?</summary>
+          <p>
+            Não. Cada série tem começo, meio e fim próprios. A ordem sugerida ajuda a captar
+            referências e easter eggs, mas você pode começar por Casa de Inverno ou Os
+            Saint-Aulaire sem prejuízo.
+          </p>
+        </details>
+        <details>
+          <summary>Os livros estão todos disponíveis em português?</summary>
+          <p>Sim. Todas as obras do catálogo são em português brasileiro.</p>
+        </details>
+        <details>
+          <summary>Existe continuação de Lágrimas de Diamante?</summary>
+          <p>
+            A série principal tem quatro volumes publicados e dois spin-offs. Novidades são
+            anunciadas primeiro no Instagram oficial <a href={site.instagram} target="_blank" rel="noopener" style="color:var(--cyan)">@alyciabcarvalho</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Onde compro as edições físicas?</summary>
+          <p>
+            A edição física de “Não Dedico Este Livro a Você” pode ser pedida pelo site ou
+            comprada na UICLAP. As demais obras estão disponíveis em e-book na Amazon.
+          </p>
+        </details>
+      </div>
+      <p style="margin-top:30px;display:flex;gap:10px;align-items:center;font-size:12px">
+        <Icon name="sparkle" size={16} />
+        <span>Quer acompanhar lançamentos? <a href={site.instagram} target="_blank" rel="noopener" style="color:var(--cyan)">Siga a autora no Instagram</a>.</span>
+      </p>
+    </div>
+  </section>
+</Base>

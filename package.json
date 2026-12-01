@@ -1,0 +1,25 @@
+{
+  "name": "astraverso-loja",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loja oficial do Astraverso, universo literário de Alycia Carvalho.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/validate-build.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "node scripts/validate-catalog.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource/instrument-serif": "^5.2.8",
+    "astro": "^5.14.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2"
+  }
+}

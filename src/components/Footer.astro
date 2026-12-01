@@ -1,0 +1,57 @@
+---
+import { nav, site, socialLinks } from "../data/site";
+import { series } from "../data/catalog";
+import { url } from "../lib/paths";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href={url("/")}>
+          <img class="brand__mark" src={url("/favicon.svg")} alt="" width="34" height="34" />
+          <span class="brand__text">
+            <span class="brand__name">Astraverso</span>
+            <span class="brand__sub">Loja oficial · Alycia Carvalho</span>
+          </span>
+        </a>
+        <p>
+          Livros, lembranças e histórias de um universo feito de séries interligadas.
+          Cada compra ajuda a manter o Astraverso em órbita.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegar</h3>
+        {nav.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+        <a href={url("/sacola/")}>Sacola</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Séries</h3>
+        {series.map((s) => <a href={url(`/livros/?serie=${s.id}`)}>{s.name}</a>)}
+      </div>
+
+      <div class="footer-col">
+        <h3>Contato</h3>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {socialLinks.map((link) => (
+          <a href={link.href} target="_blank" rel="noopener">{link.label} <span aria-hidden="true">↗</span></a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">ASTRAVERSO</div>
+
+    <div class="footer-bottom">
+      <span>© {year} Alycia Carvalho · Astraverso. Todos os direitos reservados.</span>
+      <div class="footer-bottom__links">
+        <a href={url("/politicas/")}>Trocas, envio e privacidade</a>
+        <a href={url("/politicas/#faq")}>Perguntas frequentes</a>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>

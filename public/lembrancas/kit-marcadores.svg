@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06141C"/><stop offset="1" stop-color="#0B2E37"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#DFFDFF"/><stop offset="1" stop-color="#7FE7F5"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F1E7D2"/><stop offset="1" stop-color="#E8C68A"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E8EEFF"/><stop offset="1" stop-color="#A9C7FF"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE1D6"/><stop offset="1" stop-color="#FFB4A2"/></linearGradient>
+    <pattern id="stars" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="22" r="1.2" fill="#D8FBFF" opacity=".5"/><circle cx="58" cy="54" r="1" fill="#D8FBFF" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#stars)"/>
+  <circle cx="400" cy="520" r="280" stroke="#7FE7F5" stroke-opacity=".1"/>
+  <g transform="translate(80 60)">
+    <g transform="rotate(-22 250 500)">
+      <rect x="180" y="240" width="120" height="420" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <path d="M240 280 270 500 240 660 210 500Z" fill="url(#a)" opacity=".85"/>
+    </g>
+    <g transform="rotate(-10 300 500)">
+      <rect x="250" y="210" width="120" height="440" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <circle cx="310" cy="370" r="44" fill="url(#b)" opacity=".9"/>
+      <path d="M310 410v120" stroke="#E8C68A" stroke-width="3" opacity=".7"/>
+    </g>
+    <g transform="rotate(2 400 500)">
+      <rect x="325" y="190" width="120" height="470" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <path d="M385 240 420 380 385 480 350 380Z" fill="url(#c)" opacity=".9"/>
+      <circle cx="385" cy="560" r="22" fill="none" stroke="#A9C7FF" stroke-width="3" opacity=".8"/>
+    </g>
+    <g transform="rotate(14 450 500)">
+      <rect x="400" y="220" width="120" height="440" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <path d="M460 260c54 44 54 96 0 140s-54 96 0 140" stroke="#FFB4A2" stroke-width="4" fill="none" opacity=".9"/>
+    </g>
+    <g transform="rotate(26 520 500)">
+      <rect x="475" y="260" width="110" height="400" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <path d="M530 300v300M505 340h50M505 460h50" stroke="#BFF6FF" stroke-width="3" opacity=".75"/>
+    </g>
+    <g transform="rotate(38 580 500)">
+      <rect x="545" y="300" width="100" height="350" rx="10" fill="#071820" stroke="#7FE7F5" stroke-opacity=".55"/>
+      <path d="M595 340 620 500 595 600 570 500Z" fill="url(#d)" opacity=".8"/>
+    </g>
+  </g>
+  <g opacity=".85" font-family="ui-monospace, monospace" fill="#D8FBFF" font-size="17" letter-spacing="6">
+    <text x="400" y="870" text-anchor="middle">SEIS MARCadores · COUCHÉ 300 G</text>
+  </g>
+  <g opacity=".5" font-family="ui-monospace, monospace" fill="#9FEAF3" font-size="13" letter-spacing="3">
+    <text x="400" y="902" text-anchor="middle">UMA SÉRIE PARA CADA LEITURA</text>
+  </g>
+</svg>

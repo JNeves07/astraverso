@@ -1,0 +1,178 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { books, formatBRL, productById } from "../../data/catalog";
+import { site, socialLinks } from "../../data/site";
+import { absolute, url } from "../../lib/paths";
+
+const featured = productById("livro-lagrimas-de-diamante")!;
+const totalPages = books.reduce((sum, b) => sum + (b.pages ?? 0), 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.author,
+  url: absolute("/autora/"),
+  jobTitle: "Autora",
+  description: site.authorBio,
+  sameAs: [site.instagram, site.goodreads, site.amazon, site.uiclap],
+};
+---
+
+<Base
+  title="Alycia Carvalho"
+  description="Conheça Alycia Carvalho, autora do Astraverso. Livros de fantasia, romance histórico e contos, além de ilustração e projetos gráficos."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero" style="border-bottom:0">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span> <span>Autora</span>
+      </nav>
+      <div class="author-hero">
+        <div class="author-card">
+          <div class="author-card__art">
+            <span class="author-card__monogram" aria-hidden="true">AC</span>
+          </div>
+          <div class="author-card__caption">
+            <span>Alycia Carvalho</span>
+            <span>Autora &amp; ilustradora</span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Sobre a autora</p>
+          <h1 style="font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5rem);line-height:.94;letter-spacing:-.015em;margin-bottom:20px">
+            Histórias<br />em <em style="font-style:italic;color:var(--cyan)">órbita</em>.
+          </h1>
+          <p class="lead">
+            Alycia Carvalho escreve fantasia, romance e contos — e desenha boa parte do que
+            aparece nos livros. O Astraverso nasceu em 2020 com Lágrimas de Diamante e cresceu
+            em séries interligadas, publicadas na Amazon e na UICLAP.
+          </p>
+          <div class="author-social">
+            {socialLinks.map((link) => (
+              <a class="btn btn--sm btn--ghost" href={link.href} target="_blank" rel="noopener">
+                {link.label}
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="hero__stats" style="border-top:1px solid var(--line);margin-top:0">
+        <div class="hero__stat">
+          <strong>{books.length}</strong>
+          <span>obras publicadas</span>
+        </div>
+        <div class="hero__stat">
+          <strong>{totalPages.toLocaleString("pt-BR")}</strong>
+          <span>páginas no catálogo</span>
+        </div>
+        <div class="hero__stat">
+          <strong>2020</strong>
+          <span>estreia do Astraverso</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container author-grid">
+      <div class="prose">
+        <p class="eyebrow">A autora</p>
+        <h2 class="h2" style="margin-bottom:22px">Do caderno para<br />outros mundos.</h2>
+        <p>
+          Alycia Carvalho é autora de fantasia, romance e contos, criadora do Astraverso — um
+          universo de séries interligadas que começa em <strong>Lágrimas de Diamante</strong> e
+          atravessa mundos, artefatos e personagens. Também assina ilustrações e projetos gráficos.
+        </p>
+        <p>
+          A obra reúne fantasia épica, fantasia sombria, romance histórico e histórias
+          contemporâneas. Os livros digitais estão na Amazon Kindle; a edição física de
+          “Não Dedico Este Livro a Você” foi publicada pela UICLAP em 2023.
+        </p>
+        <p>
+          Este site é o ponto oficial de encontro entre as obras e os leitores. Pedidos de
+          edições físicas e lembranças são atendidos diretamente pela autora, com confirmação
+          de disponibilidade e frete antes de qualquer pagamento.
+        </p>
+      </div>
+      <div class="author-card" style="aspect-ratio:1;background:radial-gradient(120% 90% at 50% 0%,rgba(34,211,238,.18),transparent 60%),linear-gradient(160deg,var(--surface-2),var(--ink))">
+        <div class="author-card__art">
+          <div style="text-align:center;padding:0 24px">
+            <Icon name="diamond" size={54} />
+            <p style="margin:22px 0 6px;font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05">
+              “Cada série é uma porta. O Astraverso é o corredor.”
+            </p>
+            <span class="mono" style="color:var(--cyan)">Alycia Carvalho</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <p class="eyebrow">Comece por aqui</p>
+          <h2 class="h2">O primeiro diamante.</h2>
+          <p>Se for a sua primeira leitura, comece pelo livro que abriu o universo.</p>
+        </div>
+        <a class="link-arrow" href={url("/livros/")}>Ver todos os livros</a>
+      </div>
+      <div class="feature__buy" style="align-items:center;gap:26px;flex-wrap:wrap">
+        <img
+          src={url(featured.cover)}
+          alt={featured.coverAlt}
+          width="180"
+          height="270"
+          style="width:150px;border-radius:4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.8)"
+          loading="lazy"
+        />
+        <div>
+          <h3 class="h3">{featured.name}</h3>
+          <p style="margin:8px 0 0;max-width:46ch;font-size:13px;color:var(--muted)">{featured.shortDescription}</p>
+          <p style="margin:12px 0 0;font-size:13px">
+            <strong>{formatBRL(featured.priceCents)}</strong>
+            <span class="muted"> · {featured.pages} páginas · Kindle</span>
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href={url(`/produto/${featured.slug}/`)}>Ver a obra</a>
+          <a class="btn btn--ghost" href={featured.amazonUrl} target="_blank" rel="noopener">
+            Amazon <Icon name="arrow-up-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="newsletter">
+        <div class="newsletter__grid">
+          <div>
+            <p class="eyebrow">Contato</p>
+            <h2>Fale com a autora.</h2>
+            <p>Dúvidas sobre pedidos, pré-vendas, eventos ou parcerias? O e-mail oficial é o canal direto.</p>
+          </div>
+          <div>
+            <a class="btn btn--block" href={`mailto:${site.email}`}>
+              <Icon name="mail" size={17} />
+              {site.email}
+            </a>
+            <p class="newsletter__note" style="margin-top:12px">
+              Também no Instagram <a href={site.instagram} target="_blank" rel="noopener" style="color:var(--cyan)">@alyciabcarvalho</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

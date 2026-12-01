@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { merch } from "../../data/catalog";
+import { site } from "../../data/site";
+import { url } from "../../lib/paths";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Lembranças do Astraverso",
+  description:
+    "Pré-venda de marcadores, pôsteres, velas e caixa de colecionador inspirados nas séries de Alycia Carvalho.",
+  url: "https://jneves07.github.io/astraverso/lembrancas/",
+};
+---
+
+<Base
+  title="Lembranças em pré-venda"
+  description="Marcadores, pôsteres, velas, ecobag, caneca e caixa de colecionador inspirados em Lágrimas de Diamante, Casa de Inverno e Os Saint-Aulaire. Pré-venda com produção sob demanda."
+  image="/art/og-astraverso.png"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href={url("/")}>Início</a> <span>/</span> <span>Lembranças</span>
+      </nav>
+      <div class="page-hero__inner">
+        <p class="eyebrow">Pré-venda · produção sob demanda</p>
+        <h1>O universo<br />fora das páginas.</h1>
+        <p>
+          Uma coleção de lembranças criada para acompanhar a leitura: marcadores, pôsteres,
+          velas e uma caixa de colecionador. Todas as peças estão em <strong>pré-venda</strong>:
+          você reserva agora e a autora confirma produção, frete e prazo antes de qualquer pagamento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="preorder-band" style="margin-bottom:44px">
+        <div>
+          <h3>Como funciona a pré-venda?</h3>
+          <p>
+            {site.preorderNote} O pedido é enviado pelo site e finalizado no WhatsApp ou por e-mail.
+            Nenhuma cobrança acontece sem a sua confirmação.
+          </p>
+        </div>
+        <span class="pill pill--solid">Pré-venda aberta</span>
+      </div>
+
+      <div class="product-grid">
+        {merch.map((product) => <ProductCard product={product} />)}
+      </div>
+
+      <div class="faq" style="margin-top:56px">
+        <details open>
+          <summary>Quando as peças começam a ser produzidas?</summary>
+          <p>
+            A produção é confirmada depois que a autora fecha a lista de reservas de cada item.
+            O prazo estimado de cada peça aparece na página do produto e começa a contar após a
+            confirmação por WhatsApp ou e-mail.
+          </p>
+        </details>
+        <details>
+          <summary>O frete está incluído?</summary>
+          <p>
+            Não. O site mostra uma estimativa por região, mas o frete final é calculado no
+            atendimento, com o CEP e o formato do pedido. Nada é cobrado antes disso.
+          </p>
+        </details>
+        <details>
+          <summary>Posso comprar livro e lembrança juntos?</summary>
+          <p>
+            Sim. A edição física de “Não Dedico Este Livro a Você” e qualquer lembrança podem
+            ir na mesma sacola. Os e-books são vendidos separadamente na Amazon, por causa da
+            exclusividade do Kindle Unlimited.
+          </p>
+        </details>
+        <details>
+          <summary>As imagens são do produto final?</summary>
+          <p>
+            As imagens desta página são ilustrações conceituais das peças. O produto final pode
+            ter pequenas variações de cor, acabamento e embalagem. As artes definitivas são
+            aprovadas com a autora antes da produção.
+          </p>
+        </details>
+      </div>
+
+      <div class="preorder-band" style="margin-top:44px">
+        <div>
+          <p class="eyebrow">Dúvidas antes de reservar?</p>
+          <h3>Fale direto com a autora.</h3>
+          <p>Atendimento pelo Instagram oficial ou por e-mail. Respondemos com prazo, frete e forma de pagamento.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">
+            <Icon name="instagram" size={16} /> Instagram
+          </a>
+          <a class="btn" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={16} /> E-mail
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

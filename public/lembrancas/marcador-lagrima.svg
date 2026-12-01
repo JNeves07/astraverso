@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071820"/><stop offset="1" stop-color="#0B3038"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="330" y1="180" x2="500" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2FEFF"/><stop offset=".45" stop-color="#9FEAF3"/><stop offset="1" stop-color="#2E7F8C"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="350" y1="200" x2="460" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="stars" width="90" height="90" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="22" r="1.3" fill="#BFF6FF" opacity=".5"/><circle cx="64" cy="58" r="1" fill="#BFF6FF" opacity=".35"/><circle cx="40" cy="80" r="1.6" fill="#BFF6FF" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#stars)"/>
+  <circle cx="400" cy="490" r="250" stroke="#7FE7F5" stroke-opacity=".14"/>
+  <circle cx="400" cy="490" r="310" stroke="#7FE7F5" stroke-opacity=".08"/>
+  <g filter="url(#glow)">
+    <path d="M330 210h140v430c0 52-30 92-70 128-40-36-70-76-70-128V210Z" fill="url(#metal)"/>
+  </g>
+  <path d="M330 210h140v430c0 52-30 92-70 128-40-36-70-76-70-128V210Z" stroke="#DFFDFF" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M355 250v390c0 34 17 62 45 91V250h-45Z" fill="url(#shine)" opacity=".5"/>
+  <g transform="translate(400 390)">
+    <path d="M0-58 42 0 0 58-42 0Z" fill="#071820" stroke="#DFFDFF" stroke-width="3"/>
+    <path d="M0-34 25 0 0 34-25 0Z" fill="none" stroke="#7FE7F5" stroke-width="2" opacity=".75"/>
+  </g>
+  <path d="M400 768v-34" stroke="#DFFDFF" stroke-width="4"/>
+  <path d="M400 734c-34 26-52 58-48 92 34 8 62-14 74-46 6-18 2-34-26-46Z" fill="#7FE7F5" opacity=".22"/>
+  <path d="M400 734c34 26 52 58 48 92-34 8-62-14-74-46-6-18-2-34 26-46Z" fill="#7FE7F5" opacity=".14"/>
+  <g opacity=".8" font-family="ui-monospace, monospace" fill="#BFF6FF" font-size="18" letter-spacing="6">
+    <text x="400" y="920" text-anchor="middle">LÁGRIMA DE DIAMANTE</text>
+  </g>
+  <path d="M250 950h300" stroke="#7FE7F5" stroke-opacity=".25"/>
+</svg>

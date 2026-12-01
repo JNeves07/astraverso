@@ -1,0 +1,24 @@
+{
+  "name": "Astraverso — Loja Oficial",
+  "short_name": "Astraverso",
+  "description": "Livros, lembranças e histórias de Alycia Carvalho.",
+  "start_url": "/astraverso/",
+  "scope": "/astraverso/",
+  "display": "standalone",
+  "background_color": "#041016",
+  "theme_color": "#041016",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/astraverso/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/astraverso/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
