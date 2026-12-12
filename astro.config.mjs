@@ -2,8 +2,8 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://jneves07.github.io/astraverso/",
-  base: "/astraverso",
+  site: "https://astraverso.vercel.app",
+  base: "/",
   output: "static",
   trailingSlash: "always",
   build: {
