@@ -33,6 +33,10 @@ const isActive = (href: string) => path.startsWith(url(href));
       <button class="icon-btn" type="button" data-search-open aria-label="Buscar no catálogo" aria-haspopup="dialog">
         <Icon name="search" />
       </button>
+      <a class="conta-btn" href={url("/conta/")} aria-label="Minha conta">
+        <Icon name="user" size={18} />
+        <span>Conta</span>
+      </a>
       <button class="cart-label" type="button" data-cart-open aria-haspopup="dialog">
         <Icon name="bag" size={18} />
         <span>Sacola</span>

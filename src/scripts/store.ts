@@ -30,6 +30,8 @@ type SearchEntry = {
 };
 
 const CART_KEY = "astraverso:cart:v1";
+const USER_KEY = "astraverso:user:v1";
+const ORDER_KEY = "astraverso:orders:v1";
 const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 const withBase = (path: string) => `${base}${path.startsWith("/") ? path : `/${path}`}`;
 
@@ -58,6 +60,113 @@ function writeJSON(key: string, value: unknown) {
   }
 }
 
+/* --------------------------------------------------------------------------  
+   Conta da leitora (autenticação local para demo estático)
+   -------------------------------------------------------------------------- */
+
+type Usuario = {
+  id: string;
+  nome: string;
+  email: string;
+  plano: "gratuito" | "leitora";
+  criadoEm: string;
+};
+
+type Pedido = {
+  codigo: string;
+  data: string;
+  totalCents: number;
+  status: "recebido" | "confirmado" | "enviado" | "cancelado";
+  itens: { nome: string; qty: number; priceCents: number }[];
+};
+
+const PLANOS = {
+  gratuito: { nome: "Leitora", precoMensalCents: 0, descontoLembranças: 0 },
+  leitora: { nome: "Leitora do Astraverso", precoMensalCents: 1990, descontoLembranças: 15 },
+} as const;
+
+let usuario: Usuario | null = readJSON<Usuario | null>(USER_KEY, null);
+let pedidos: Pedido[] = readJSON<Pedido[]>(ORDER_KEY, []);
+
+function persistUsuario() {
+  writeJSON(USER_KEY, usuario);
+}
+
+function persistPedidos() {
+  writeJSON(ORDER_KEY, pedidos);
+}
+
+function estaLogado() {
+  return usuario !== null;
+}
+
+function usuarioLogado() {
+  return usuario;
+}
+
+function cadastrar({ nome, email }: { nome: string; email: string }) {
+  if (usuario) throw new Error("Já há uma sessão aberta.");
+  const novo: Usuario = {
+    id: Date.now().toString(),
+    nome,
+    email,
+    plano: "gratuito",
+    criadoEm: new Date().toISOString(),
+  };
+  usuario = novo;
+  persistUsuario();
+  return novo;
+}
+
+function login({ nome, email }: { nome: string; email: string }) {
+  if (usuario) throw new Error("Já há uma sessão aberta.");
+  // Demo estático: aceita qualquer e-mail/senha (sem backend real).
+  const existente = pedidos.filter((p) => p.codigo.includes(email.split("@")[0]));
+  const novo: Usuario = {
+    id: Date.now().toString(),
+    nome,
+    email,
+    plano: "gratuito",
+    criadoEm: new Date().toISOString(),
+  };
+  usuario = novo;
+  persistUsuario();
+  return novo;
+}
+
+function logout() {
+  usuario = null;
+  writeJSON(USER_KEY, null);
+}
+
+function adicionarPedido(pedido: Omit<Pedido, "codigo" | "data">) {
+  const novo: Pedido = {
+    ...pedido,
+    codigo: `AST-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.random()
+      .toString(36)
+      .slice(2, 6)
+      .toUpperCase()}`,
+    data: new Date().toISOString(),
+  };
+  pedidos.push(novo);
+  persistPedidos();
+  return novo;
+}
+
+function planoDoUsuario() {
+  return usuario ? PLANOS[usuario.plano] : PLANOS.gratuito;
+}
+
+function preçoComDesconto(cents: number) {
+  if (!usuario || usuario.plano !== "leitora") return cents;
+  const desconto = PLANOS.leitora.descontoLembranças;
+  return Math.round(cents * ((100 - desconto) / 100));
+}
+
+/* --------------------------------------------------------------------------  
+   Carrinho
+   -------------------------------------------------------------------------- */
+
 const catalog: CatalogEntry[] = (() => {
   const el = $("#cart-catalog");
   if (!el?.textContent) return [];
@@ -69,10 +178,6 @@ const catalog: CatalogEntry[] = (() => {
 })();
 
 const catalogById = new Map(catalog.map((p) => [p.id, p]));
-
-/* --------------------------------------------------------------------------
-   Carrinho
-   -------------------------------------------------------------------------- */
 
 let cart: CartItem[] = readJSON<CartItem[]>(CART_KEY, []).filter(
   (item) => item && catalogById.has(item.id) && item.qty > 0,
@@ -89,7 +194,16 @@ function cartCount() {
 }
 
 function cartTotal() {
-  return cart.reduce((sum, item) => sum + (catalogById.get(item.id)?.priceCents ?? 0) * item.qty, 0);
+  const plano = planoDoUsuario();
+  return cart.reduce(
+    (sum, item) => {
+      const entry = catalogById.get(item.id);
+      if (!entry) return sum;
+      const preco = plano.descontoLembranças > 0 && entry.kind !== "book" ? preçoComDesconto(entry.priceCents) : entry.priceCents;
+      return sum + preco * item.qty;
+    },
+    0,
+  );
 }
 
 function addToCart(id: string, qty = 1) {
@@ -335,6 +449,18 @@ function renderCheckout() {
       shipping: ship,
       total: subtotal + ship,
     });
+
+    // Salva o pedido na conta da leitora (se logada)
+    if (usuario) {
+      adicionarPedido({
+        totalCents: subtotal + ship,
+        status: "recebido",
+        itens: cart.map((item) => {
+          const p = catalogById.get(item.id)!;
+          return { name: p.name, qty: item.qty, priceCents: p.priceCents };
+        }),
+      });
+    }
 
     writeJSON("astraverso:last-order", {
       code,
@@ -766,3 +892,19 @@ if ("IntersectionObserver" in window) {
   );
   $$(".reveal").forEach((el) => observer.observe(el));
 }
+
+/* --------------------------------------------------------------------------  
+   Exportação da conta da leitora
+   -------------------------------------------------------------------------- */
+
+export {
+  estaLogado,
+  usuarioLogado,
+  cadastrar,
+  login,
+  logout,
+  adicionarPedido,
+  planoDoUsuario,
+  preçoComDesconto,
+  PLANOS,
+};

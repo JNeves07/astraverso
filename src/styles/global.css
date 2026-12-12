@@ -5,6 +5,7 @@
 
 :root {
   --ink: #041016;
+  --deep: #061820;
   --ink-2: #061820;
   --surface: #081f27;
   --surface-2: #0a2832;
@@ -622,13 +623,30 @@ ol {
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.cart-label:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+.conta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   background: rgba(127, 231, 245, 0.06);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cyan);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.cart-label svg {
+.conta-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(127, 231, 245, 0.14);
+}
+
+.conta-btn svg {
   width: 18px;
   height: 18px;
 }
@@ -3585,5 +3603,261 @@ html.js .reveal.is-visible {
   .details div {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Conta da leitora
+   -------------------------------------------------------------------------- */
+
+.conta__plano {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.plano-badge {
+  font: 700 0.85rem var(--font-mono);
+  color: var(--cyan);
+  background: rgba(127, 231, 245, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(127, 231, 245, 0.3);
+}
+
+.plano-preco {
+  font: 600 0.9rem var(--font-mono);
+  color: var(--text);
+}
+
+.conta__tabs {
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 24px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.conta__tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 12px 0;
+  font: 600 0.9rem var(--font-sans);
+  white-space: nowrap;
+}
+
+.conta__tab.active {
+  color: var(--text);
+  border-bottom-color: var(--deep);
+}
+
+.conta__tab:hover {
+  color: var(--text);
+}
+
+.conta__secao {
+  display: none;
+  margin-bottom: 32px;
+}
+
+.conta__secao.conta__secao--ativa {
+  display: block;
+}
+
+.conta__secao-titulo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.conta__dados {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.conta__dado {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.conta__dado dt {
+  margin: 0;
+  font: 600 0.8rem var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.conta__dado dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.conta__acao {
+  margin-top: 8px;
+}
+
+.conta__vazia {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 24px;
+  text-align: center;
+}
+
+.conta__login {
+  padding: 0;
+}
+
+.conta__form {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.conta__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.conta__campo label {
+  font: 600 0.8rem var(--font-mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.conta__campo input,
+.conta__campo select {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 400 0.95rem var(--font-sans);
+}
+
+.conta__campo input:focus,
+.conta__campo select:focus {
+  outline: 2px solid var(--cyan);
+  border-color: transparent;
+}
+
+.conta__nota {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.plano-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--surface);
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.plano-card--ativo {
+  border-color: var(--cyan);
+  background: rgba(127, 231, 245, 0.05);
+}
+
+.plano-card__coroa {
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 1rem var(--font-mono);
+  box-shadow: 0 4px 12px -4px rgba(0,0,0,0.25);
+}
+
+.plano-card__coroa--leitora {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.plano-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.plano-card__preco {
+  font: 700 1.5rem var(--font-mono);
+  color: var(--text);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.plano-card__beneficios {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.plano-card__beneficios li {
+  margin-bottom: 6px;
+}
+
+.conta__planos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.conta__nota {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.btn--upgrade {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+}
+
+.btn--upgrade:hover {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .conta__planos {
+    flex-direction: row;
+  }
+
+  .plano-card {
+    flex: 1;
+    margin-bottom: 0;
   }
 }

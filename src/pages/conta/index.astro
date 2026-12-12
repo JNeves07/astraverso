@@ -1,0 +1,468 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { estaLogado, usuarioLogado, logout, planoDoUsuario, PLANOS, preçoComDesconto } from "../../scripts/store";
+
+const logado = estaLogado();
+const usuario = usuarioLogado();
+const plano = planoDoUsuario();
+---
+
+<Base>
+  <section class="container conta-page">
+    {logado ? (
+      <>
+        <header class="conta__head">
+          <div class="conta__avatar" aria-hidden="true">
+            <span>{usuario.nome.charAt(0).toUpperCase()}</span>
+          </div>
+          <div>
+            <h1>Olá, {usuario.nome}</div>
+            <p class="conta__email">{usuario.email}</div>
+          <div class="conta__plano">
+            <span class="plano-badge">{plano.nome}</span>
+            <span class="plano-preco">{plano.precoMensalCents === 0 ? "Grátis" : `R$ ${(plano.precoMensalCents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 })} / mês`}</span>
+          </div>
+        </header>
+
+        <nav class="conta__tabs" aria-label="Seções da conta">
+          <button class="conta__tab active" data-tab="perfil">Meus dados</button>
+          <button class="conta__tab" data-tab="pedidos">Meus pedidos</button>
+          <button class="conta__tab" data-tab="plano">Meu plano</button>
+        </nav>
+
+        <section id="perfil" class="conta__secao conta__secao--ativa">
+          <h2 class="conta__secao-titulo">Meus dados</h2>
+          <dl class="conta__dados">
+            <div class="conta__dado">
+              <dt>Nome</dt>
+              <dd>{usuario.nome}</dd>
+            </div>
+            <div class="conta__dado">
+              <dt>E-mail</dt>
+              <dd>{usuario.email}</dd>
+            </div>
+            <div class="conta__dado">
+              <dt>Plano</dt>
+              <dd>{plano.nome}</dd>
+            </div>
+            <div class="conta__dado">
+              <dt>Membro desde</dt>
+              <dd>{new Date(usuario.criadoEm).toLocaleDateString("pt-BR")}</dd>
+            </div>
+          </dl>
+          <div class="conta__acao">
+            <button class="btn btn--outline" onclick="return sairConta()">Sair da conta</button>
+          </div>
+        </section>
+
+        <section id="pedidos" class="conta__secao">
+          <h2 class="conta__secao-titulo">Meus pedidos</h2>
+          <p class="conta__vazia">Nenhum pedido registrado neste navegador ainda. Faça um pedido na sacola para aparecer aqui.</p>
+        </section>
+
+        <section id="plano" class="conta__secao">
+          <h2 class="conta__secao-titulo">Meu plano</h2>
+          <div class="conta__planos">
+            <article class="plano-card {usuario.plano === "gratuito" ? "plano-card--ativo" : ""}">
+              <div class="plano-card__coroa" aria-hidden="true">★</div>
+              <h3>{PLANOS.gratuito.nome}</h3>
+              <span class="plano-card__preco">Grátis</span>
+              <ul class="plano-card__beneficios">
+                <li>Acesso ao catálogo completo</li>
+                <li>Preços de capa em livros</li>
+                <li>Preço cheio em lembranças</li>
+              </ul>
+              {usuario.plano === "gratuito" ? (
+                <button class="btn btn--block btn--upgrade" onclick="return trocarPlano('leitora')">Assinar Leitora do Astraverso</button>
+              ) : (
+                <button class="btn btn--block btn--ghost" disabled>Plano ativo</button>
+              )}
+            </article>
+            <article class="plano-card {usuario.plano === "leitora" ? "plano-card--ativo" : ""}">
+              <div class="plano-card__coroa plano-card__coroa--leitora" aria-hidden="true">✦</div>
+              <h3>{PLANOS.leitora.nome}</h3>
+              <span class="plano-card__preco">R$ 19,90 / mês</span>
+              <ul class="plano-card__beneficios">
+                <li>15% de desconto em todas as lembranças</li>
+                <li>Acesso antecipado a pré-vendas</li>
+                <li>Histórico de pedidos na conta</li>
+                <li>Suporte por e-mail prioritário</li>
+              </ul>
+              {usuario.plano === "leitora" ? (
+                <button class="btn btn--block btn--ghost" disabled>Seu plano atual</button>
+              ) : (
+                <a class="btn btn--block btn--primary" href="https://buy.stripe.com/test_4gw3x8fLZ4gE2a85k8" target="_blank" rel="noopener">Assinar por R$ 19,90/mês</a>
+              )}
+            </article>
+          </div>
+          <p class="conta__nota">
+            O plano Leitora do Astraverso é uma assinatura mensal. O desconto de 15% se aplica a lembranças (marcadores, pôsteres, velas, ecobags e caixas colecionador), não a livros (cujos preços são fixos pela Amazon/UICLAP).
+          </p>
+        </section>
+      </>
+    ) : (
+      <>
+        <header class="conta__head">
+          <div class="conta__avatar" aria-hidden="true">
+            <span>📖</span>
+          </div>
+          <div>
+            <h1>Sua conta Astraverso</h1>
+            <p class="conta__email">Entre para ver seus pedidos e gerenciar seu plano.</p>
+          </div>
+        </header>
+
+        <section class="conta__secao conta__secao--ativa conta__login">
+          <h2 class="conta__secao-titulo">Entrar ou criar conta</h2>
+          <form class="conta__form" id="conta-form">
+            <div class="conta__campo">
+              <label for="conta-nome">Nome completo</label>
+              <input id="conta-nome" type="text" required placeholder="Seu nome" />
+            </div>
+            <div class="conta__campo">
+              <label for="conta-email">E-mail</label>
+              <input id="conta-email" type="email" required placeholder="seu@email.com" />
+            </div>
+            <div class="conta__campo conta__campo--plano">
+              <label for="conta-plano">Plano inicial</label>
+              <select id="conta-plano">
+                <option value="gratuito">Leitora (grátis)</option>
+                <option value="leitora">Leitora do Astraverso (R$ 19,90/mês)</option>
+              </select>
+            </div>
+            <button class="btn btn--block btn--primary" type="submit">Continuar</button>
+          </form>
+          <p class="conta__nota">
+            Demo estático: qualquer nome/e-mail funciona. Os dados ficam apenas neste navegador.
+          </p>
+        </section>
+      </>
+    )}
+  </section>
+</Base>
+
+<script>
+  import { logout } from "../../scripts/store";
+
+  window.sairConta = () => {
+    logout();
+    window.location.href = "/conta/";
+  };
+
+  window.trocarPlano = (plano) => {
+    if (plano === "leitora") {
+      window.open("https://buy.stripe.com/test_4gw3x8fLZ4gE2a85k8", "_blank");
+      return;
+    }
+  };
+
+  document.querySelector("#conta-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nome = document.querySelector("#conta-nome").value;
+    const email = document.querySelector("#conta-email").value;
+    const planoEl = document.querySelector("#conta-plano");
+    const plano = planoEl ? planoEl.value : "gratuito";
+
+    // Demo: salva na conta local
+    const usuario = { id: Date.now().toString(), nome, email, plano, criadoEm: new Date().toISOString() };
+    localStorage.setItem("astraverso:user:v1", JSON.stringify(usuario));
+    window.location.href = "/conta/";
+  });
+</script>
+
+<style>
+  .conta-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .conta__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .conta__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ice);
+    color: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 1.5rem var(--serif);
+    flex-shrink: 0;
+  }
+
+  .conta__head div:last-child h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .conta__email {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .conta__plano {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .plano-badge {
+    font: 700 0.85rem var(--mono);
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+  }
+
+  .plano-preco {
+    font: 600 0.9rem var(--mono);
+    color: var(--deep);
+  }
+
+  .conta__tabs {
+    display: flex;
+    gap: 8px;
+    margin: 32px 0 24px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .conta__tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 12px 0;
+    font: 600 0.9rem var(--sans);
+    white-space: nowrap;
+  }
+
+  .conta__tab.active {
+    color: var(--deep);
+    border-bottom-color: var(--deep);
+  }
+
+  .conta__tab:hover {
+    color: var(--deep);
+  }
+
+  .conta__secao {
+    display: none;
+    margin-bottom: 32px;
+  }
+
+  .conta__secao.conta__secao--ativa {
+    display: block;
+  }
+
+  .conta__secao-titulo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .conta__dados {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .conta__dado {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px 16px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .conta__dado dt {
+    margin: 0;
+    font: 600 0.8rem var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .conta__dado dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--deep);
+  }
+
+  .conta__acao {
+    margin-top: 8px;
+  }
+
+  .conta__vazia {
+    color: var(--muted);
+    font-size: 0.95rem;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .conta__login {
+    padding: 0;
+  }
+
+  .conta__form {
+    display: grid;
+    gap: 16px;
+    max-width: 420px;
+  }
+
+  .conta__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .conta__campo label {
+    font: 600 0.8rem var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .conta__campo input,
+  .conta__campo select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--deep);
+    font: 400 0.95rem var(--sans);
+  }
+
+  .conta__campo input:focus,
+  .conta__campo select:focus {
+    outline: 2px solid var(--cyan);
+    border-color: transparent;
+  }
+
+  .conta__nota {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .plano-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    background: var(--surface);
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .plano-card--ativo {
+    border-color: var(--cyan);
+    background: rgba(34, 211, 238, 0.05);
+  }
+
+  .plano-card__coroa {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--deep);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 1rem var(--mono);
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.25);
+  }
+
+  .plano-card__coroa--leitora {
+    background: var(--cyan);
+    color: var(--deep);
+  }
+
+  .plano-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    color: var(--deep);
+  }
+
+  .plano-card__preco {
+    font: 700 1.5rem var(--mono);
+    color: var(--deep);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .plano-card__beneficios {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .plano-card__beneficios li {
+    margin-bottom: 6px;
+  }
+
+  .conta__planos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .conta__nota {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .btn--upgrade {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+  }
+
+  .btn--upgrade:hover {
+    background: var(--cyan);
+    color: var(--deep);
+  }
+
+  @media (min-width: 640px) {
+    .conta__planos {
+      flex-direction: row;
+    }
+
+    .plano-card {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .conta-page {
+      padding: 60px 20px 100px;
+    }
+  }
+</style>
