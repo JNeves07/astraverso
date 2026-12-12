@@ -5,6 +5,13 @@
    ========================================================================== */
 
 import { site } from "../data/site";
+import {
+  estaLogado,
+  usuarioLogado,
+  adicionarPedido,
+  planoDoUsuario,
+  precoComDesconto,
+} from "../lib/auth";
 
 type CartItem = { id: string; qty: number };
 
@@ -30,8 +37,6 @@ type SearchEntry = {
 };
 
 const CART_KEY = "astraverso:cart:v1";
-const USER_KEY = "astraverso:user:v1";
-const ORDER_KEY = "astraverso:orders:v1";
 const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 const withBase = (path: string) => `${base}${path.startsWith("/") ? path : `/${path}`}`;
 
@@ -60,113 +65,6 @@ function writeJSON(key: string, value: unknown) {
   }
 }
 
-/* --------------------------------------------------------------------------  
-   Conta da leitora (autenticação local para demo estático)
-   -------------------------------------------------------------------------- */
-
-type Usuario = {
-  id: string;
-  nome: string;
-  email: string;
-  plano: "gratuito" | "leitora";
-  criadoEm: string;
-};
-
-type Pedido = {
-  codigo: string;
-  data: string;
-  totalCents: number;
-  status: "recebido" | "confirmado" | "enviado" | "cancelado";
-  itens: { nome: string; qty: number; priceCents: number }[];
-};
-
-const PLANOS = {
-  gratuito: { nome: "Leitora", precoMensalCents: 0, descontoLembranças: 0 },
-  leitora: { nome: "Leitora do Astraverso", precoMensalCents: 1990, descontoLembranças: 15 },
-} as const;
-
-let usuario: Usuario | null = readJSON<Usuario | null>(USER_KEY, null);
-let pedidos: Pedido[] = readJSON<Pedido[]>(ORDER_KEY, []);
-
-function persistUsuario() {
-  writeJSON(USER_KEY, usuario);
-}
-
-function persistPedidos() {
-  writeJSON(ORDER_KEY, pedidos);
-}
-
-function estaLogado() {
-  return usuario !== null;
-}
-
-function usuarioLogado() {
-  return usuario;
-}
-
-function cadastrar({ nome, email }: { nome: string; email: string }) {
-  if (usuario) throw new Error("Já há uma sessão aberta.");
-  const novo: Usuario = {
-    id: Date.now().toString(),
-    nome,
-    email,
-    plano: "gratuito",
-    criadoEm: new Date().toISOString(),
-  };
-  usuario = novo;
-  persistUsuario();
-  return novo;
-}
-
-function login({ nome, email }: { nome: string; email: string }) {
-  if (usuario) throw new Error("Já há uma sessão aberta.");
-  // Demo estático: aceita qualquer e-mail/senha (sem backend real).
-  const existente = pedidos.filter((p) => p.codigo.includes(email.split("@")[0]));
-  const novo: Usuario = {
-    id: Date.now().toString(),
-    nome,
-    email,
-    plano: "gratuito",
-    criadoEm: new Date().toISOString(),
-  };
-  usuario = novo;
-  persistUsuario();
-  return novo;
-}
-
-function logout() {
-  usuario = null;
-  writeJSON(USER_KEY, null);
-}
-
-function adicionarPedido(pedido: Omit<Pedido, "codigo" | "data">) {
-  const novo: Pedido = {
-    ...pedido,
-    codigo: `AST-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.random()
-      .toString(36)
-      .slice(2, 6)
-      .toUpperCase()}`,
-    data: new Date().toISOString(),
-  };
-  pedidos.push(novo);
-  persistPedidos();
-  return novo;
-}
-
-function planoDoUsuario() {
-  return usuario ? PLANOS[usuario.plano] : PLANOS.gratuito;
-}
-
-function preçoComDesconto(cents: number) {
-  if (!usuario || usuario.plano !== "leitora") return cents;
-  const desconto = PLANOS.leitora.descontoLembranças;
-  return Math.round(cents * ((100 - desconto) / 100));
-}
-
-/* --------------------------------------------------------------------------  
-   Carrinho
-   -------------------------------------------------------------------------- */
-
 const catalog: CatalogEntry[] = (() => {
   const el = $("#cart-catalog");
   if (!el?.textContent) return [];
@@ -178,6 +76,10 @@ const catalog: CatalogEntry[] = (() => {
 })();
 
 const catalogById = new Map(catalog.map((p) => [p.id, p]));
+
+/* --------------------------------------------------------------------------
+   Carrinho
+   -------------------------------------------------------------------------- */
 
 let cart: CartItem[] = readJSON<CartItem[]>(CART_KEY, []).filter(
   (item) => item && catalogById.has(item.id) && item.qty > 0,
@@ -199,7 +101,7 @@ function cartTotal() {
     (sum, item) => {
       const entry = catalogById.get(item.id);
       if (!entry) return sum;
-      const preco = plano.descontoLembranças > 0 && entry.kind !== "book" ? preçoComDesconto(entry.priceCents) : entry.priceCents;
+      const preco = plano.descontoLembrancas > 0 && entry.kind !== "book" ? precoComDesconto(entry.priceCents, entry.kind) : entry.priceCents;
       return sum + preco * item.qty;
     },
     0,
@@ -304,7 +206,7 @@ function renderCart() {
               <button class="cart-line__remove" type="button" data-line-remove>Remover</button>
             </div>
           </div>
-          <div class="cart-line__price">${brl(p.priceCents * item.qty)}</div>
+          <div class="cart-line__price">${brl(precoComDesconto(p.priceCents, p.kind) * item.qty)}</div>
         </div>`;
     })
     .join("");
@@ -354,7 +256,7 @@ function renderCartPage() {
             </div>
           </div>
           <div class="cart-row__price">
-            ${brl(p.priceCents * item.qty)}
+            ${brl(precoComDesconto(p.priceCents, p.kind) * item.qty)}
             ${p.priceOriginalCents ? `<small>${escapeHtml(p.format)}</small>` : `<small>${escapeHtml(p.format)}</small>`}
           </div>
         </div>`;
@@ -392,14 +294,15 @@ function renderCheckout() {
   lines.innerHTML = cart
     .map((item) => {
       const p = catalogById.get(item.id)!;
+      const preco = precoComDesconto(p.priceCents, p.kind);
       return `
         <div class="checkout-line">
           <img src="${withBase(p.cover)}" alt="" width="84" height="105" loading="lazy" />
           <div class="checkout-line__body">
             <div class="checkout-line__title">${escapeHtml(p.name)}</div>
-            <div class="checkout-line__meta">${item.qty} × ${brl(p.priceCents)}</div>
+            <div class="checkout-line__meta">${item.qty} × ${brl(preco)}</div>
           </div>
-          <div class="checkout-line__price">${brl(p.priceCents * item.qty)}</div>
+          <div class="checkout-line__price">${brl(preco * item.qty)}</div>
         </div>`;
     })
     .join("");
@@ -443,7 +346,8 @@ function renderCheckout() {
       notes,
       items: cart.map((item) => {
         const p = catalogById.get(item.id)!;
-        return { name: p.name, format: p.format, qty: item.qty, priceCents: p.priceCents };
+        const preco = precoComDesconto(p.priceCents, p.kind);
+        return { name: p.name, format: p.format, qty: item.qty, priceCents: preco };
       }),
       subtotal,
       shipping: ship,
@@ -451,15 +355,19 @@ function renderCheckout() {
     });
 
     // Salva o pedido na conta da leitora (se logada)
-    if (usuario) {
-      adicionarPedido({
-        totalCents: subtotal + ship,
-        status: "recebido",
-        itens: cart.map((item) => {
-          const p = catalogById.get(item.id)!;
-          return { name: p.name, qty: item.qty, priceCents: p.priceCents };
-        }),
-      });
+    if (estaLogado()) {
+      const usuario = usuarioLogado();
+      if (usuario) {
+        adicionarPedido({
+          totalCents: subtotal + ship,
+          status: "recebido",
+          itens: cart.map((item) => {
+            const p = catalogById.get(item.id)!;
+            const preco = precoComDesconto(p.priceCents, p.kind);
+            return { name: p.name, qty: item.qty, priceCents: preco };
+          }),
+        });
+      }
     }
 
     writeJSON("astraverso:last-order", {
@@ -470,7 +378,8 @@ function renderCheckout() {
       createdAt: new Date().toISOString(),
       items: cart.map((item) => {
         const p = catalogById.get(item.id)!;
-        return { name: p.name, qty: item.qty, priceCents: p.priceCents };
+        const preco = precoComDesconto(p.priceCents, p.kind);
+        return { name: p.name, qty: item.qty, priceCents: preco };
       }),
     });
 
@@ -893,7 +802,7 @@ if ("IntersectionObserver" in window) {
   $$(".reveal").forEach((el) => observer.observe(el));
 }
 
-/* --------------------------------------------------------------------------  
+/* --------------------------------------------------------------------------
    Exportação da conta da leitora
    -------------------------------------------------------------------------- */
 
@@ -905,6 +814,6 @@ export {
   logout,
   adicionarPedido,
   planoDoUsuario,
-  preçoComDesconto,
+  precoComDesconto,
   PLANOS,
 };
