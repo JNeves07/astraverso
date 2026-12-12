@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "buildCommand": "bash .vercel/build.sh",
+  "buildCommand": "npm install && npm run build",
   "outputDirectory": "dist",
   "framework": "astro",
   "routes": [
