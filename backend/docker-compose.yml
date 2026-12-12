@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: astraverso
+      POSTGRES_USER: astraverso
+      POSTGRES_PASSWORD: astraverso_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://astraverso:astraverso_dev@db:5432/astraverso
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      STRIPE_PRICE_LEITORA: ${STRIPE_PRICE_LEITORA}
+      ASTRAVERSO_JWT_SECRET: ${ASTRAVERSO_JWT_SECRET:-dev-only-change-me-in-production}
+      ASTRAVERSO_CORS_ORIGINS: ${ASTRAVERSO_CORS_ORIGINS:-https://app.astraverso.com.br}
+      LOG_LEVEL: info
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
