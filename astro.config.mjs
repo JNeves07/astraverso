@@ -6,21 +6,5 @@ export default defineConfig({
   base: "/",
   output: "static",
   trailingSlash: "always",
-  build: {
-    format: "directory",
-    inlineStylesheets: "auto",
-  },
-  integrations: [
-    sitemap({
-      filter: (page) => !/\/(checkout|pedido|sacola)\//.test(page),
-      i18n: undefined,
-      changefreq: "monthly",
-      priority: 0.7,
-    }),
-  ],
-  vite: {
-    build: {
-      assetsInlineLimit: 2048,
-    },
-  },
+  integrations: [sitemap()],
 });
