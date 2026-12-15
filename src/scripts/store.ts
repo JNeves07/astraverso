@@ -8,9 +8,13 @@ import { site } from "../data/site";
 import {
   estaLogado,
   usuarioLogado,
+  cadastrar,
+  login,
+  logout,
   adicionarPedido,
   planoDoUsuario,
   precoComDesconto,
+  PLANOS,
 } from "../lib/auth";
 
 type CartItem = { id: string; qty: number };

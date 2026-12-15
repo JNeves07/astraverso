@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
-import { estaLogado, usuarioLogado, logout, planoDoUsuario, PLANOS, preçoComDesconto } from "../../scripts/store";
+import { estaLogado, usuarioLogado, logout, planoDoUsuario, PLANOS, precoComDesconto } from "../../lib/auth";
 
 const logado = estaLogado();
 const usuario = usuarioLogado();
